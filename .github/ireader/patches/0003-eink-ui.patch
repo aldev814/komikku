@@ -44,7 +44,7 @@ index 55ff3fb238e5bdeabd5ecb6f92644edc2a45d575..744c04ca2df8d92eb85f4669154c12b6
  @Composable
  fun ExtensionDetailsScreen(
 diff --git a/app/src/main/java/eu/kanade/presentation/browse/ExtensionsScreen.kt b/app/src/main/java/eu/kanade/presentation/browse/ExtensionsScreen.kt
-index 32b80d3def9ce13049c86118ed4e9eab09b8cd10..2c7d7b695dbd8b256925fcd8782ce3e952a6e88c 100644
+index 03b7108ba659d78b6c9464f1c48d0d6cf2edd2b7..d56c299a8f4d7fd6cd43c77749b6ca24adafb1bd 100644
 --- a/app/src/main/java/eu/kanade/presentation/browse/ExtensionsScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/browse/ExtensionsScreen.kt
 @@ -20,9 +20,7 @@ import androidx.compose.material.icons.outlined.Public
@@ -57,7 +57,7 @@ index 32b80d3def9ce13049c86118ed4e9eab09b8cd10..2c7d7b695dbd8b256925fcd8782ce3e9
  import androidx.compose.material3.Icon
  import androidx.compose.material3.IconButton
  import androidx.compose.material3.LocalTextStyle
-@@ -65,7 +63,9 @@ import mihon.domain.extension.model.KOMIKKU_SIGNATURE
+@@ -66,7 +64,9 @@ import mihon.domain.extension.model.label
  import tachiyomi.i18n.MR
  import tachiyomi.i18n.kmk.KMR
  import tachiyomi.i18n.sy.SYMR
@@ -434,10 +434,10 @@ index 8e10a2544692d5f2e615d77041643b7ba1e82dc3..c751e0cc1e68acc885a6cf8d3f8abdaf
  
  @Composable
 diff --git a/app/src/main/java/eu/kanade/presentation/components/AdaptiveSheet.kt b/app/src/main/java/eu/kanade/presentation/components/AdaptiveSheet.kt
-index 15d05a6ec6132c3a47b5b0d0d73fbe05276c4b2b..919f5a2eee89705aa7c5e2568992c63474b45932 100644
+index a5916d26829b1989ad6c9ebd3633f4dc5816db22..b51bbbd7950e723c7407b5add5cb2908e1c1b2a2 100644
 --- a/app/src/main/java/eu/kanade/presentation/components/AdaptiveSheet.kt
 +++ b/app/src/main/java/eu/kanade/presentation/components/AdaptiveSheet.kt
-@@ -15,6 +15,7 @@ import cafe.adriel.voyager.core.screen.Screen
+@@ -14,6 +14,7 @@ import cafe.adriel.voyager.core.screen.Screen
  import cafe.adriel.voyager.navigator.Navigator
  import eu.kanade.presentation.util.ScreenTransition
  import eu.kanade.presentation.util.isTabletUi
@@ -445,14 +445,14 @@ index 15d05a6ec6132c3a47b5b0d0d73fbe05276c4b2b..919f5a2eee89705aa7c5e2568992c634
  import tachiyomi.presentation.core.components.AdaptiveSheet as AdaptiveSheetImpl
  
  @OptIn(InternalVoyagerApi::class)
-@@ -78,6 +79,7 @@ fun AdaptiveSheet(
+@@ -72,6 +73,7 @@ fun AdaptiveSheet(
          onDismissRequest = onDismissRequest,
          properties = dialogProperties,
      ) {
 +        EInkDialogWindow()
          AdaptiveSheetImpl(
-             modifier = modifier,
              isTabletUi = isTabletUi,
+             enableSwipeDismiss = enableSwipeDismiss,
 diff --git a/app/src/main/java/eu/kanade/presentation/components/Banners.kt b/app/src/main/java/eu/kanade/presentation/components/Banners.kt
 index a147d7ff435c05ddb7515d689d23ccd319681c74..4821a2ed47d19592a45f14c53c7573efe56d70d8 100644
 --- a/app/src/main/java/eu/kanade/presentation/components/Banners.kt
@@ -775,7 +775,7 @@ index 29def7b752bfd4cc0851438f96bb97a53c065895..7e5087ce652c7841238ceeff680fff9d
  import tachiyomi.presentation.core.theme.active
  import uy.kohesive.injekt.Injekt
 diff --git a/app/src/main/java/eu/kanade/presentation/manga/MangaScreen.kt b/app/src/main/java/eu/kanade/presentation/manga/MangaScreen.kt
-index 785fb94ed06de12aa10c87e3e939be91b9ee0c70..16a6a1fca9446a2cf2c00ece1675bbeae5725222 100644
+index 02af374e1ddfbd185b9a9b09ee253355e3b93ad5..0bbf7fb1816f8c22183db3501ae1dd6cab046634 100644
 --- a/app/src/main/java/eu/kanade/presentation/manga/MangaScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/manga/MangaScreen.kt
 @@ -26,6 +26,7 @@ import androidx.compose.foundation.verticalScroll
@@ -803,7 +803,7 @@ index 785fb94ed06de12aa10c87e3e939be91b9ee0c70..16a6a1fca9446a2cf2c00ece1675bbea
  import tachiyomi.presentation.core.util.collectAsState
  import tachiyomi.presentation.core.util.shouldExpandFAB
  import tachiyomi.source.local.isLocal
-@@ -534,6 +538,7 @@ private fun MangaScreenSmallImpl(
+@@ -530,6 +534,7 @@ private fun MangaScreenSmallImpl(
                  chapters.fastAny { !it.chapter.read } && !isAnySelected
              }
              SmallExtendedFloatingActionButton(
@@ -811,7 +811,7 @@ index 785fb94ed06de12aa10c87e3e939be91b9ee0c70..16a6a1fca9446a2cf2c00ece1675bbea
                  text = {
                      val isReading = remember(state.chapters) {
                          state.chapters.fastAny { it.chapter.read }
-@@ -994,6 +999,7 @@ private fun MangaScreenLargeImpl(
+@@ -986,6 +991,7 @@ private fun MangaScreenLargeImpl(
                  chapters.fastAny { !it.chapter.read } && !isAnySelected
              }
              SmallExtendedFloatingActionButton(
@@ -908,7 +908,7 @@ index 287f4a849eb5a47e95f0ab6e3ccb3d8d84408ca8..28ec11695ff6d2bd742370f7fc4351da
              )
          }
 diff --git a/app/src/main/java/eu/kanade/presentation/manga/components/MangaDialogs.kt b/app/src/main/java/eu/kanade/presentation/manga/components/MangaDialogs.kt
-index 4f1c0b3b01761f9ec938a9279c30cb542be34f81..3d34d5868358b820439e512126d767e99730502f 100644
+index 36be048082a9346b618a747534fe9b8c610779a2..faeca5797757a5fb9e75b62bcce20f61598f756d 100644
 --- a/app/src/main/java/eu/kanade/presentation/manga/components/MangaDialogs.kt
 +++ b/app/src/main/java/eu/kanade/presentation/manga/components/MangaDialogs.kt
 @@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
@@ -919,7 +919,7 @@ index 4f1c0b3b01761f9ec938a9279c30cb542be34f81..3d34d5868358b820439e512126d767e9
  import androidx.compose.material3.MaterialTheme
  import androidx.compose.material3.Text
  import androidx.compose.material3.TextButton
-@@ -29,6 +28,7 @@ import tachiyomi.i18n.MR
+@@ -28,6 +27,7 @@ import tachiyomi.i18n.MR
  import tachiyomi.i18n.kmk.KMR
  import tachiyomi.presentation.core.components.LabeledCheckbox
  import tachiyomi.presentation.core.components.WheelTextPicker
@@ -1374,7 +1374,7 @@ index 143e5cc67b77e3c9ca569e858620b3f45ca7ae05..597661b185fdd11fd5180bc69216d0b9
  import tachiyomi.presentation.core.i18n.stringResource
  import tachiyomi.presentation.core.util.collectAsState
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsEhScreen.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsEhScreen.kt
-index aa284fc68dbd1b410bdb6d74201ae6b6302fb771..c05dc80497ae2985b6b05a64a9886d32c9166f0e 100644
+index 20a9c5b4265d099c8f42f0a27cffb1163d6b25cb..09c02baf5c9892cbd334bc97b744d3a4e30f7c3c 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsEhScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsEhScreen.kt
 @@ -19,13 +19,11 @@ import androidx.compose.foundation.rememberScrollState
@@ -1406,9 +1406,9 @@ index aa284fc68dbd1b410bdb6d74201ae6b6302fb771..c05dc80497ae2985b6b05a64a9886d32
 +import tachiyomi.presentation.core.components.material.EInkSwitch as Switch
  
  object SettingsEhScreen : SearchableSettings {
-     private fun readResolve(): Any = SettingsEhScreen
+     @Suppress("unused")
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsMangadexScreen.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsMangadexScreen.kt
-index 34b4e434669b00515310334c357c6b0c92e327ed..060b0914351d02f623873755bcb523ab5abd6e45 100644
+index 73bc582f619067c4ccabd43f8c5fce66d29c554a..6fd01756e2a237e5d7cba7592d396f821bd672cc 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsMangadexScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsMangadexScreen.kt
 @@ -9,7 +9,6 @@ import androidx.compose.foundation.rememberScrollState
@@ -1428,7 +1428,7 @@ index 34b4e434669b00515310334c357c6b0c92e327ed..060b0914351d02f623873755bcb523ab
  import tachiyomi.presentation.core.i18n.stringResource
  import tachiyomi.presentation.core.util.collectAsState
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsSecurityScreen.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsSecurityScreen.kt
-index 5b4ee07be948a8d0820d9a4e732dfafc7575c88c..9f1cacd9849c0021cea5c9fa1f373611a0f9f653 100644
+index 0ef3a2e179c82ab5916f03948b7eae1eb3f43f8f..c54511aec71d949073d16d56a079342087a38089 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsSecurityScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsSecurityScreen.kt
 @@ -10,7 +10,6 @@ import androidx.compose.foundation.text.KeyboardOptions
@@ -1448,7 +1448,7 @@ index 5b4ee07be948a8d0820d9a4e732dfafc7575c88c..9f1cacd9849c0021cea5c9fa1f373611
  import tachiyomi.presentation.core.i18n.stringResource
  import tachiyomi.presentation.core.util.collectAsState
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsTrackingScreen.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsTrackingScreen.kt
-index ee9dcbfbd9f8fc531b69c7d52343b214c272053c..8bb149cb1b67e79bcd44f591c37b943e446ffa2a 100644
+index 4d491ea56d131e689f8d240864119149e9ea566c..d1205da2f70d11a49fa8eb3c6e4956cac8fb06f4 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsTrackingScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsTrackingScreen.kt
 @@ -12,7 +12,6 @@ import androidx.compose.material.icons.automirrored.outlined.HelpOutline
@@ -1468,7 +1468,7 @@ index ee9dcbfbd9f8fc531b69c7d52343b214c272053c..8bb149cb1b67e79bcd44f591c37b943e
  import tachiyomi.presentation.core.i18n.stringResource
  import uy.kohesive.injekt.Injekt
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/about/AboutScreen.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/about/AboutScreen.kt
-index c30dc20f8e0b76e8bf71ff54a890007f9faa7f91..f81cfa166ea935c8cc6e848f96dd29658b61dfc1 100644
+index cf8e403dd328611278ff4ef3dbd275dc20a1f970..cc377d1f2b1f984c3c9bfe9024f350167aaee1a4 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/about/AboutScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/about/AboutScreen.kt
 @@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
@@ -1538,7 +1538,7 @@ index aab15bff2875efd3eb8632c36ca8c008561d5af7..eb570a516c36a22b10a6a5a66350b50a
  class ClearDatabaseScreen : Screen() {
  
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/browse/components/ExtensionStoresContent.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/browse/components/ExtensionStoresContent.kt
-index ae9ba9129d8e42312afd655ae5e9c6de11c0276e..00254296eb2e94fe2372f53633f8bbe5c7e55a38 100644
+index c9ad2822002d94777a694e07b0305751c94afaf6..1270cf4f8c3d7da910cfd46140a341294349f177 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/browse/components/ExtensionStoresContent.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/browse/components/ExtensionStoresContent.kt
 @@ -16,7 +16,6 @@ import androidx.compose.material.icons.outlined.Delete
@@ -1549,9 +1549,9 @@ index ae9ba9129d8e42312afd655ae5e9c6de11c0276e..00254296eb2e94fe2372f53633f8bbe5
  import androidx.compose.material3.Icon
  import androidx.compose.material3.IconButton
  import androidx.compose.material3.LocalContentColor
-@@ -38,6 +37,7 @@ import mihon.domain.extension.model.ExtensionStore
- import mihon.domain.extension.model.KOMIKKU_SIGNATURE
+@@ -43,6 +42,7 @@ import mihon.domain.extension.model.KOMIKKU_SIGNATURE
  import mihon.domain.extension.model.REPO_SIGNATURE
+ import mihon.domain.extension.model.githubAvatarUrl
  import tachiyomi.i18n.MR
 +import tachiyomi.presentation.core.components.material.ElevatedCard
  import tachiyomi.presentation.core.components.material.padding
@@ -1750,7 +1750,7 @@ index acf400d38c4c7c2997313177d980bf0c308d6458..3485fede828a2d32fba54ebc690cecaa
  import tachiyomi.presentation.core.i18n.stringResource
  
 diff --git a/app/src/main/java/eu/kanade/presentation/reader/appbars/ExhUtils.kt b/app/src/main/java/eu/kanade/presentation/reader/appbars/ExhUtils.kt
-index 589717fcea21f875b6dce83e0eb01e21a8d5ab76..71711ddac8b32ab267735e4923155e07dbe0d519 100644
+index 5e193a7590faeb1cbd9782b1c3bd14bb96e11f9f..26e6dfbbd30b41ebb9cd3e2a6e7625377c5fc1d8 100644
 --- a/app/src/main/java/eu/kanade/presentation/reader/appbars/ExhUtils.kt
 +++ b/app/src/main/java/eu/kanade/presentation/reader/appbars/ExhUtils.kt
 @@ -1,6 +1,8 @@
@@ -1762,7 +1762,7 @@ index 589717fcea21f875b6dce83e0eb01e21a8d5ab76..71711ddac8b32ab267735e4923155e07
  import androidx.compose.foundation.background
  import androidx.compose.foundation.clickable
  import androidx.compose.foundation.layout.Arrangement
-@@ -19,7 +21,6 @@ import androidx.compose.material3.Icon
+@@ -21,7 +23,6 @@ import androidx.compose.material3.Icon
  import androidx.compose.material3.IconButton
  import androidx.compose.material3.MaterialTheme
  import androidx.compose.material3.Surface
@@ -1770,7 +1770,7 @@ index 589717fcea21f875b6dce83e0eb01e21a8d5ab76..71711ddac8b32ab267735e4923155e07
  import androidx.compose.material3.Text
  import androidx.compose.material3.TextButton
  import androidx.compose.material3.TextField
-@@ -41,6 +42,9 @@ import androidx.compose.ui.unit.dp
+@@ -43,6 +44,9 @@ import androidx.compose.ui.unit.dp
  import androidx.compose.ui.unit.sp
  import tachiyomi.i18n.sy.SYMR
  import tachiyomi.presentation.core.i18n.stringResource
@@ -1780,12 +1780,16 @@ index 589717fcea21f875b6dce83e0eb01e21a8d5ab76..71711ddac8b32ab267735e4923155e07
  
  @Composable
  fun ExhUtils(
-@@ -62,10 +66,10 @@ fun ExhUtils(
+@@ -67,14 +71,13 @@ fun ExhUtils(
      Column(
          modifier
              .fillMaxWidth()
--            .background(backgroundColor),
-+            .background(backgroundColor).eInkOutline(),
+-            // KMK -->
+             .background(backgroundColor)
++            .eInkOutline()
+             // Background stays edge-to-edge, only the content is inset
+             .windowInsetsPadding(windowInsets),
+-        // KMK <--
          horizontalAlignment = Alignment.CenterHorizontally,
      ) {
 -        AnimatedVisibility(visible = isVisible) {
@@ -1794,7 +1798,7 @@ index 589717fcea21f875b6dce83e0eb01e21a8d5ab76..71711ddac8b32ab267735e4923155e07
                  Row(
                      Modifier
 diff --git a/app/src/main/java/eu/kanade/presentation/reader/appbars/ReaderAppBars.kt b/app/src/main/java/eu/kanade/presentation/reader/appbars/ReaderAppBars.kt
-index 5793ec456000c9a826fb1fdd7f5d807e7af1800a..815cb1ea44b1a8969b5af4d5563aba9543f1a173 100644
+index 73a61f58cdba3a189bc9993eacd3945fe50b6428..14b866440074dc7d21dce55ceaf303119aaad23a 100644
 --- a/app/src/main/java/eu/kanade/presentation/reader/appbars/ReaderAppBars.kt
 +++ b/app/src/main/java/eu/kanade/presentation/reader/appbars/ReaderAppBars.kt
 @@ -1,6 +1,8 @@
@@ -1806,15 +1810,15 @@ index 5793ec456000c9a826fb1fdd7f5d807e7af1800a..815cb1ea44b1a8969b5af4d5563aba95
  import androidx.compose.animation.core.tween
  import androidx.compose.animation.fadeIn
  import androidx.compose.animation.fadeOut
-@@ -21,7 +23,6 @@ import androidx.compose.foundation.layout.navigationBars
- import androidx.compose.foundation.layout.padding
+@@ -25,7 +27,6 @@ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.union
  import androidx.compose.foundation.layout.windowInsetsPadding
  import androidx.compose.material3.MaterialTheme
 -import androidx.compose.material3.surfaceColorAtElevation
  import androidx.compose.runtime.Composable
  import androidx.compose.ui.Alignment
  import androidx.compose.ui.Modifier
-@@ -34,6 +35,9 @@ import eu.kanade.tachiyomi.ui.reader.viewer.Viewer
+@@ -38,6 +39,9 @@ import eu.kanade.tachiyomi.ui.reader.viewer.Viewer
  import eu.kanade.tachiyomi.ui.reader.viewer.pager.R2LPagerViewer
  import kotlinx.collections.immutable.ImmutableSet
  import tachiyomi.presentation.core.components.material.padding
@@ -1824,15 +1828,21 @@ index 5793ec456000c9a826fb1fdd7f5d807e7af1800a..815cb1ea44b1a8969b5af4d5563aba95
  
  private val readerBarsSlideAnimationSpec = tween<IntOffset>(200)
  private val readerBarsFadeAnimationSpec = tween<Float>(150)
-@@ -101,24 +105,31 @@ fun ReaderAppBars(
+@@ -105,29 +109,33 @@ fun ReaderAppBars(
      // SY <--
  ) {
      val isRtl = viewer is R2LPagerViewer
 -    val backgroundColor = MaterialTheme.colorScheme
 -        .surfaceColorAtElevation(3.dp)
 -        .copy(alpha = if (isSystemInDarkTheme()) 0.9f else 0.95f)
+-    // KMK -->
+-    // Keeps the chapter navigator and ExhUtils clear of side system navigation buttons and display cutouts
+-    // (e.g. in landscape)
 +    val eInkMode = LocalEInkMode.current
-+    val backgroundColor = EInkStyle.readerBarColor(MaterialTheme.colorScheme, LocalEInkMode.current, isSystemInDarkTheme())
++    val backgroundColor = EInkStyle.readerBarColor(MaterialTheme.colorScheme, eInkMode, isSystemInDarkTheme())
++    // Keeps controls clear of system navigation buttons and display cutouts.
+     val navigatorInsets = WindowInsets.navigationBars.union(WindowInsets.displayCutout)
+-    // KMK <--
  
      Column(modifier = Modifier.fillMaxHeight()) {
          AnimatedVisibility(
@@ -1864,7 +1874,7 @@ index 5793ec456000c9a826fb1fdd7f5d807e7af1800a..815cb1ea44b1a8969b5af4d5563aba95
                          .clickable(onClick = onClickTopAppBar),
                      mangaTitle = mangaTitle,
                      chapterTitle = chapterTitle,
-@@ -156,16 +167,24 @@ fun ReaderAppBars(
+@@ -168,16 +176,24 @@ fun ReaderAppBars(
              NavBarType.VerticalLeft -> {
                  AnimatedVisibility(
                      visible = visible,
@@ -1899,7 +1909,7 @@ index 5793ec456000c9a826fb1fdd7f5d807e7af1800a..815cb1ea44b1a8969b5af4d5563aba95
                      modifier = Modifier
                          .weight(1f)
                          .align(Alignment.Start),
-@@ -190,16 +209,24 @@ fun ReaderAppBars(
+@@ -203,16 +219,24 @@ fun ReaderAppBars(
              NavBarType.VerticalRight -> {
                  AnimatedVisibility(
                      visible = visible,
@@ -1934,7 +1944,7 @@ index 5793ec456000c9a826fb1fdd7f5d807e7af1800a..815cb1ea44b1a8969b5af4d5563aba95
                      modifier = Modifier
                          .weight(1f)
                          .align(Alignment.End),
-@@ -226,10 +253,18 @@ fun ReaderAppBars(
+@@ -240,10 +264,18 @@ fun ReaderAppBars(
  
          AnimatedVisibility(
              visible = visible,
@@ -1957,7 +1967,7 @@ index 5793ec456000c9a826fb1fdd7f5d807e7af1800a..815cb1ea44b1a8969b5af4d5563aba95
          ) {
              Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small)) {
                  // SY -->
-@@ -253,7 +288,7 @@ fun ReaderAppBars(
+@@ -270,7 +302,7 @@ fun ReaderAppBars(
                  ReaderBottomBar(
                      modifier = Modifier
                          .fillMaxWidth()
@@ -1967,7 +1977,7 @@ index 5793ec456000c9a826fb1fdd7f5d807e7af1800a..815cb1ea44b1a8969b5af4d5563aba95
                          .windowInsetsPadding(WindowInsets.navigationBars),
                      readingMode = readingMode,
 diff --git a/app/src/main/java/eu/kanade/presentation/reader/components/ChapterNavigator.kt b/app/src/main/java/eu/kanade/presentation/reader/components/ChapterNavigator.kt
-index 3bc95122377d0e01df022ccfd3cb417e68fcb7d2..7c81431502f5cc710359fd44d2f7709ea89c4ab6 100644
+index bdbe808247a79cfd4f2c1a00bb2d0554db53f9de..6e1971bc7cb9878e61d295ffe43969e9f198cb7a 100644
 --- a/app/src/main/java/eu/kanade/presentation/reader/components/ChapterNavigator.kt
 +++ b/app/src/main/java/eu/kanade/presentation/reader/components/ChapterNavigator.kt
 @@ -20,7 +20,6 @@ import androidx.compose.material3.Icon
@@ -1988,7 +1998,7 @@ index 3bc95122377d0e01df022ccfd3cb417e68fcb7d2..7c81431502f5cc710359fd44d2f7709e
  
  @Composable
  fun ChapterNavigator(
-@@ -85,9 +87,7 @@ fun ChapterNavigator(
+@@ -91,9 +93,7 @@ fun ChapterNavigator(
      val haptic = LocalHapticFeedback.current
  
      // Match with toolbar background color set in ReaderActivity
@@ -1999,7 +2009,7 @@ index 3bc95122377d0e01df022ccfd3cb417e68fcb7d2..7c81431502f5cc710359fd44d2f7709e
      val buttonColor = IconButtonDefaults.filledIconButtonColors(
          containerColor = backgroundColor,
          disabledContainerColor = backgroundColor,
-@@ -124,7 +124,7 @@ fun ChapterNavigator(
+@@ -130,7 +130,7 @@ fun ChapterNavigator(
                          modifier = Modifier
                              .weight(1f)
                              .clip(RoundedCornerShape(24.dp))
@@ -2008,7 +2018,7 @@ index 3bc95122377d0e01df022ccfd3cb417e68fcb7d2..7c81431502f5cc710359fd44d2f7709e
                              .padding(horizontal = 16.dp),
                          verticalAlignment = Alignment.CenterVertically,
                      ) {
-@@ -214,9 +214,7 @@ fun ChapterNavigatorVert(
+@@ -223,9 +223,7 @@ fun ChapterNavigatorVert(
          horizontalAlignment = Alignment.CenterHorizontally,
      ) {
          // Match with toolbar background color set in ReaderActivity
@@ -2019,7 +2029,7 @@ index 3bc95122377d0e01df022ccfd3cb417e68fcb7d2..7c81431502f5cc710359fd44d2f7709e
          val buttonColor = IconButtonDefaults.filledIconButtonColors(
              containerColor = backgroundColor,
              disabledContainerColor = backgroundColor,
-@@ -243,7 +241,7 @@ fun ChapterNavigatorVert(
+@@ -252,7 +250,7 @@ fun ChapterNavigatorVert(
                  modifier = Modifier
                      .weight(1f)
                      .clip(RoundedCornerShape(24.dp))
@@ -2230,10 +2240,10 @@ index f4c6039404ba090b1d66be729602c9099308236b..76e11100eccb98f36f7f3cdc927ac6a5
  @Composable
  fun UpdatesFilterDialog(
 diff --git a/app/src/main/java/eu/kanade/presentation/util/Navigator.kt b/app/src/main/java/eu/kanade/presentation/util/Navigator.kt
-index 7e5d7183da6788b47098f3fe39d69f892cf633fb..be4cce6152e718939aaa62fefc82e5221ff993e5 100644
+index 8c17e50e550ac790fbbc534d30f7d95c1ba32321..3b09666ba288d0a0df6d67132c5084a0b50921e4 100644
 --- a/app/src/main/java/eu/kanade/presentation/util/Navigator.kt
 +++ b/app/src/main/java/eu/kanade/presentation/util/Navigator.kt
-@@ -3,6 +3,8 @@ package eu.kanade.presentation.util
+@@ -4,6 +4,8 @@ import androidx.activity.compose.BackHandler
  import androidx.compose.animation.AnimatedContent
  import androidx.compose.animation.AnimatedContentTransitionScope
  import androidx.compose.animation.ContentTransform
@@ -2242,20 +2252,26 @@ index 7e5d7183da6788b47098f3fe39d69f892cf633fb..be4cce6152e718939aaa62fefc82e522
  import androidx.compose.runtime.Composable
  import androidx.compose.runtime.ProvidableCompositionLocal
  import androidx.compose.runtime.staticCompositionLocalOf
-@@ -26,6 +28,7 @@ import logcat.LogPriority
- import logcat.logcat
+@@ -24,6 +26,7 @@ import kotlinx.coroutines.cancel
+ import kotlinx.coroutines.plus
  import soup.compose.material.motion.animation.materialSharedAxisX
  import soup.compose.material.motion.animation.rememberSlideDistance
 +import tachiyomi.presentation.core.theme.LocalEInkMode
  
  /**
   * For invoking back press to the parent activity
-@@ -88,9 +91,17 @@ fun ScreenTransition(
+@@ -85,15 +88,19 @@ fun ScreenTransition(
      modifier: Modifier = Modifier,
      content: ScreenTransitionContent = { it.Content() },
  ) {
+-    // KMK -->
+-    // Registered before the content so back handlers inside screens (and nested navigators) keep priority even
+-    // when everything is composed at once, e.g. after the activity is recreated.
 +    val eInkMode = LocalEInkMode.current
-+
++    // Register before content so nested back handlers retain priority after recreation.
+     BackHandler(enabled = navigator.canPop, onBack = navigator::pop)
+-    // KMK <--
+ 
      AnimatedContent(
          targetState = navigator.lastItem,
 -        transitionSpec = transition,
@@ -2267,8 +2283,8 @@ index 7e5d7183da6788b47098f3fe39d69f892cf633fb..be4cce6152e718939aaa62fefc82e522
 +            }
 +        },
          modifier = modifier,
-         label = "screen-transition",
-     ) { screen ->
+         label = "transition",
+         // KMK -->
 diff --git a/app/src/main/java/eu/kanade/presentation/webview/components/IgneousDialog.kt b/app/src/main/java/eu/kanade/presentation/webview/components/IgneousDialog.kt
 index 6b4a6886fafad3c3e677156639d6f86c62d726f4..c65041ca89218438bd2b0ae64b39bb2d5d8ce3da 100644
 --- a/app/src/main/java/eu/kanade/presentation/webview/components/IgneousDialog.kt
@@ -2290,10 +2306,10 @@ index 6b4a6886fafad3c3e677156639d6f86c62d726f4..c65041ca89218438bd2b0ae64b39bb2d
  
  @Composable
 diff --git a/app/src/main/java/eu/kanade/tachiyomi/App.kt b/app/src/main/java/eu/kanade/tachiyomi/App.kt
-index 6f85db0586f645da82157101f2866414667ba2cd..2769f1cb7be58a54d14cfe84d20afefd0b1ef37b 100644
+index abe30f9fda4f4c0d27bc9bc8eccb5b4f212194a8..69580e3778e47b635ba83013c6b6bff01412d83b 100644
 --- a/app/src/main/java/eu/kanade/tachiyomi/App.kt
 +++ b/app/src/main/java/eu/kanade/tachiyomi/App.kt
-@@ -22,6 +22,7 @@ import coil3.ImageLoader
+@@ -21,6 +21,7 @@ import coil3.ImageLoader
  import coil3.SingletonImageLoader
  import coil3.disk.DiskCache
  import coil3.disk.directory
@@ -2301,7 +2317,7 @@ index 6f85db0586f645da82157101f2866414667ba2cd..2769f1cb7be58a54d14cfe84d20afefd
  import coil3.memory.MemoryCache
  import coil3.network.okhttp.OkHttpNetworkFetcherFactory
  import coil3.request.allowRgb565
-@@ -42,6 +43,7 @@ import eu.kanade.domain.base.BasePreferences
+@@ -41,6 +42,7 @@ import eu.kanade.domain.base.BasePreferences
  import eu.kanade.domain.sync.SyncPreferences
  import eu.kanade.domain.ui.UiPreferences
  import eu.kanade.domain.ui.model.setAppCompatDelegateThemeMode
@@ -2309,7 +2325,7 @@ index 6f85db0586f645da82157101f2866414667ba2cd..2769f1cb7be58a54d14cfe84d20afefd
  import eu.kanade.tachiyomi.core.security.PrivacyPreferences
  import eu.kanade.tachiyomi.crash.CrashActivity
  import eu.kanade.tachiyomi.crash.GlobalExceptionHandler
-@@ -216,6 +218,7 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
+@@ -215,6 +217,7 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
              .onEach { ImageUtil.hardwareBitmapThreshold = it }
              .launchIn(scope)
  
@@ -2317,7 +2333,7 @@ index 6f85db0586f645da82157101f2866414667ba2cd..2769f1cb7be58a54d14cfe84d20afefd
          setAppCompatDelegateThemeMode(Injekt.get<UiPreferences>().themeMode().get())
  
          // KMK -->
-@@ -258,6 +261,16 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
+@@ -257,6 +260,16 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
          return ImageLoader.Builder(this).apply {
              val callFactoryLazy = lazy { Injekt.get<NetworkHelper>().client }
              components {
@@ -2537,7 +2553,7 @@ index dc5760eb4250c010f53db6f25bcbfc551143ec96..a41184e09e5fc148deb0a4fc6015c73b
  import tachiyomi.presentation.core.components.material.AlertDialogContent
  import tachiyomi.presentation.core.components.material.padding
 diff --git a/app/src/main/java/eu/kanade/tachiyomi/ui/reader/ReaderActivity.kt b/app/src/main/java/eu/kanade/tachiyomi/ui/reader/ReaderActivity.kt
-index 97bf25b9ecfc2c865c313ddffbfcb6f5be800211..2b1216fb35e43419a19723ca37e1429c6dbf2701 100644
+index a29e5312e9934d2682c8c8a12820fc397fd4a388..2a24dfe9b13c6eec6fdba6bec2f1d8bf4873875c 100644
 --- a/app/src/main/java/eu/kanade/tachiyomi/ui/reader/ReaderActivity.kt
 +++ b/app/src/main/java/eu/kanade/tachiyomi/ui/reader/ReaderActivity.kt
 @@ -31,8 +31,6 @@ import androidx.compose.foundation.layout.Box
@@ -2587,7 +2603,7 @@ index 3f8e77ef76de1f775d6cdeebb2460412b430eac2..409978e6050af0bba3423bf54ef188cb
  import uy.kohesive.injekt.Injekt
  import uy.kohesive.injekt.api.get
 diff --git a/app/src/main/java/exh/debug/SettingsDebugScreen.kt b/app/src/main/java/exh/debug/SettingsDebugScreen.kt
-index 5999483bf41a303fcaed5f920fb407c3d38eb39e..a18b09b88b713e8b440eb90eb87498db6301e816 100644
+index 871c1910e290629c9216fac2f755a6b307197fb0..08947aae70fbebe3e06dddb9f3ed474876667e31 100644
 --- a/app/src/main/java/exh/debug/SettingsDebugScreen.kt
 +++ b/app/src/main/java/exh/debug/SettingsDebugScreen.kt
 @@ -23,11 +23,8 @@ import androidx.compose.foundation.lazy.items
@@ -3059,19 +3075,10 @@ index a4f5577d3b5dbb354947941356f25d0dbfce3443..86e9c44130d2dec100b89a29a1c3ff01
          defaultConfig {
              minSdk = AndroidConfig.MIN_SDK
 diff --git a/gradle/libs.versions.toml b/gradle/libs.versions.toml
-index 53dd95695b2db25f392fb15cf60c42f260b1a6ef..0be55ad41023ee49932f6912afaf7d9c90c0e2b2 100644
+index 13bf9d4844ee93aac0bd6f7eeb5d3813857439b6..6cb4c5f0e4926f140eb64493263f56c0d19b604d 100644
 --- a/gradle/libs.versions.toml
 +++ b/gradle/libs.versions.toml
-@@ -39,7 +39,7 @@ libarchive = "me.zhanghai.android.libarchive:library:1.1.6"
- 
- sqlite-framework = { module = "androidx.sqlite:sqlite-framework", version.ref = "sqlite" }
- sqlite-ktx = { module = "androidx.sqlite:sqlite-ktx", version.ref = "sqlite" }
--sqlite-android = "com.github.requery:sqlite-android:665608662e"
-+sqlite-android = "com.github.requery:sqlite-android:3.49.0"
- 
- preferencektx = "androidx.preference:preference-ktx:1.2.1"
- 
-@@ -52,7 +52,7 @@ coil-compose = { module = "io.coil-kt.coil3:coil-compose" }
+@@ -48,7 +48,7 @@ coil-compose = { module = "io.coil-kt.coil3:coil-compose" }
  coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp" }
  
  subsamplingscaleimageview = "com.github.tachiyomiorg:subsampling-scale-image-view:66e0db195d"
@@ -3081,10 +3088,10 @@ index 53dd95695b2db25f392fb15cf60c42f260b1a6ef..0be55ad41023ee49932f6912afaf7d9c
  natural-comparator = "com.github.gpanther:java-nat-sort:natural-comparator-1.1"
  
 diff --git a/i18n-kmk/src/commonMain/moko-resources/base/strings.xml b/i18n-kmk/src/commonMain/moko-resources/base/strings.xml
-index 305c42245482ad5b29fb649cb1946c1506517d53..c87338f3d303da1c16615ba5901a2bfe33b67dfb 100644
+index 7b156865d24f31523c6847d673784a2ab3d7c007..9e1948d80efd77b0cac0f67f10e0d2dd4cb2d8d3 100644
 --- a/i18n-kmk/src/commonMain/moko-resources/base/strings.xml
 +++ b/i18n-kmk/src/commonMain/moko-resources/base/strings.xml
-@@ -243,4 +243,7 @@
+@@ -247,4 +247,7 @@
      <string name="water_ripple_speed_slow">Slow</string>
      <string name="water_ripple_speed_standard">Standard</string>
      <string name="water_ripple_speed_fast">Fast</string>
@@ -3105,7 +3112,7 @@ index 8b3ae6d6d416bf591bbe8c1c1f7210d3627c6892..01da1271d1508d3ae6f19dee3db07d1d
 +    <string name="pref_eink_colors_disabled">墨水屏模式管理界面配色，原有设置会保留。</string>
  </resources>
 diff --git a/presentation-core/src/main/java/tachiyomi/presentation/core/components/AdaptiveSheet.kt b/presentation-core/src/main/java/tachiyomi/presentation/core/components/AdaptiveSheet.kt
-index a33ad3a5b385cb5b611cb8b9666d27beb6b336c4..49a8f612a3e3d92cf09a771d73a40951cb53d828 100644
+index 3d2fcd73a820e419a90d43e62fc26f8606ba31e7..1ac636d40709ef24ec8cb937332954e95946b5d2 100644
 --- a/presentation-core/src/main/java/tachiyomi/presentation/core/components/AdaptiveSheet.kt
 +++ b/presentation-core/src/main/java/tachiyomi/presentation/core/components/AdaptiveSheet.kt
 @@ -2,6 +2,7 @@ package tachiyomi.presentation.core.components
@@ -3114,8 +3121,8 @@ index a33ad3a5b385cb5b611cb8b9666d27beb6b336c4..49a8f612a3e3d92cf09a771d73a40951
  import androidx.compose.animation.core.animateFloatAsState
 +import androidx.compose.animation.core.snap
  import androidx.compose.animation.core.tween
- import androidx.compose.animation.rememberSplineBasedDecay
  import androidx.compose.foundation.clickable
+ import androidx.compose.foundation.gestures.AnchoredDraggableDefaults
 @@ -10,6 +11,7 @@ import androidx.compose.foundation.gestures.DraggableAnchors
  import androidx.compose.foundation.gestures.Orientation
  import androidx.compose.foundation.gestures.anchoredDraggable
@@ -3124,7 +3131,7 @@ index a33ad3a5b385cb5b611cb8b9666d27beb6b336c4..49a8f612a3e3d92cf09a771d73a40951
  import androidx.compose.foundation.layout.Box
  import androidx.compose.foundation.layout.fillMaxSize
  import androidx.compose.foundation.layout.navigationBarsPadding
-@@ -45,6 +47,8 @@ import kotlinx.coroutines.flow.collectLatest
+@@ -47,6 +49,8 @@ import kotlinx.coroutines.flow.collectLatest
  import kotlinx.coroutines.flow.drop
  import kotlinx.coroutines.flow.filter
  import kotlinx.coroutines.launch
@@ -3132,7 +3139,7 @@ index a33ad3a5b385cb5b611cb8b9666d27beb6b336c4..49a8f612a3e3d92cf09a771d73a40951
 +import tachiyomi.presentation.core.theme.LocalEInkMode
  import kotlin.math.roundToInt
  
- private val sheetAnimationSpec = tween<Float>(durationMillis = 350)
+ @Composable
 @@ -57,13 +61,15 @@ fun AdaptiveSheet(
      modifier: Modifier = Modifier,
      content: @Composable () -> Unit,
@@ -3158,15 +3165,13 @@ index a33ad3a5b385cb5b611cb8b9666d27beb6b336c4..49a8f612a3e3d92cf09a771d73a40951
                  shape = MaterialTheme.shapes.extraLarge,
                  color = MaterialTheme.colorScheme.surfaceContainerHigh,
                  content = {
-@@ -113,13 +120,15 @@ fun AdaptiveSheet(
-                 initialValue = 1,
-                 positionalThreshold = { with(density) { 56.dp.toPx() } },
-                 velocityThreshold = { with(density) { 125.dp.toPx() } },
--                snapAnimationSpec = sheetAnimationSpec,
-+                snapAnimationSpec = effectiveSheetAnimationSpec,
-                 decayAnimationSpec = decayAnimationSpec,
-             )
-         }
+@@ -116,11 +123,13 @@ fun AdaptiveSheet(
+         val flingBehavior = AnchoredDraggableDefaults.flingBehavior(
+             state = anchoredDraggableState,
+             positionalThreshold = { _: Float -> with(density) { 56.dp.toPx() } },
+-            animationSpec = sheetAnimationSpec,
++            animationSpec = effectiveSheetAnimationSpec,
+         )
          val internalOnDismissRequest = {
              if (anchoredDraggableState.settledValue == 0) {
 -                scope.launch { anchoredDraggableState.animateTo(1) }
@@ -3176,7 +3181,16 @@ index a33ad3a5b385cb5b611cb8b9666d27beb6b336c4..49a8f612a3e3d92cf09a771d73a40951
              }
          }
          Box(
-@@ -177,6 +186,7 @@ fun AdaptiveSheet(
+@@ -153,7 +162,7 @@ fun AdaptiveSheet(
+                             Modifier.nestedScroll(
+                                 remember(anchoredDraggableState) {
+                                     anchoredDraggableState.preUpPostDownNestedScrollConnection {
+-                                        scope.launch { anchoredDraggableState.settle(sheetAnimationSpec) }
++                                        scope.launch { anchoredDraggableState.settle(effectiveSheetAnimationSpec) }
+                                     }
+                                 },
+                             )
+@@ -179,6 +188,7 @@ fun AdaptiveSheet(
                      )
                      .navigationBarsPadding()
                      .statusBarsPadding(),
@@ -3184,7 +3198,7 @@ index a33ad3a5b385cb5b611cb8b9666d27beb6b336c4..49a8f612a3e3d92cf09a771d73a40951
                  shape = MaterialTheme.shapes.extraLarge,
                  color = MaterialTheme.colorScheme.surfaceContainerHigh,
                  content = {
-@@ -189,7 +199,11 @@ fun AdaptiveSheet(
+@@ -191,7 +201,11 @@ fun AdaptiveSheet(
              )
  
              LaunchedEffect(anchoredDraggableState) {
