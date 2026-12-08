@@ -42,3 +42,14 @@ iReader 真机水波纹效果未在本轮测试。
 
 - [修复后的 p2 云端完整验证](https://github.com/aldev814/komikku/actions/runs/41070952009)：三补丁应用、格式、Release 构建、单元测试、五包签名、全部 16 份 64 位库/ZIP 16KB 门禁和产物上传全部通过。功能分支发布任务按设计跳过。
 - [PR #1 自动化检查](https://github.com/aldev814/komikku/pull/1/checks)：通过，包含 31 项自动化测试与 actionlint。
+
+
+## v1.14.2 自动更新修复 p3（2026-12-08）
+
+- 失败运行 `47985992419` 在应用 `0003-eink-ui.patch` 时停止：上游正式版更新后，ExhUtils、ReaderAppBars、Navigator、依赖目录和 AdaptiveSheet 五个文件出现三方合并冲突。
+- 基于干净的 `v1.14.2` 重建墨水屏补丁，保留上游阅读器窗口边距、返回键优先级与状态键修复、新版 Compose 拖动 API；墨水屏模式继续使用描边及无动画行为。删除上游已经移除的旧 SQLite 依赖替换，保留原生对齐发布门禁。
+- 三份补丁重放通过；31 项自动发布脚本测试通过。云端 Spotless、Release 构建、单元测试、五包签名与 16KB ELF/ZIP 检查通过。
+- [完整成功运行](https://github.com/aldev814/komikku/actions/runs/47990582836)；[Release `ireader-v1.14.2-p3`](https://github.com/aldev814/komikku/releases/tag/ireader-v1.14.2-p3)。九个公开附件齐全，五个 APK 的 GitHub SHA-256 与 SHA256SUMS 一致，16 份 64 位原生库通过检查。
+- 新版签名证书与 p2 一致，保留 `app.komikku.ireader`。发布配方 ZIP 与本次提交的补丁逐字节一致，源码快照无父提交且不含工作流。
+- 上游提交 `8a67013a8a2100647a35437b100e9b0b6dd21bac`；补丁源码提交 `f29eb69f8f04b323ba8985c533e050ac563f5931`；构建配方 `e37f562368be20b57ab0d5c017f6fb2af4a21928`。
+- 实际 API 去重检查返回 `needed=false`，工作流保持 active。真机安装、翻页及墨水屏显示效果未在本轮验证。
