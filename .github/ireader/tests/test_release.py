@@ -50,6 +50,29 @@ class ReleasePlanTest(unittest.TestCase):
         self.config['patch_revision'] = 2
         self.assertEqual(self.result()['release_tag'], 'ireader-v1.14.1-p2')
 
+    def test_attempts_are_per_upstream_version_and_manual_retry_is_allowed(self):
+        markers = {}
+        for event, tag, needed, record in [
+            ('schedule', 'v1.14.3', 'true', True),
+            ('schedule', 'v1.14.3', 'false', False),
+            ('push', 'v1.14.3', 'false', False),
+            ('workflow_dispatch', 'v1.14.3', 'true', False),
+            ('schedule', 'v1.14.4', 'true', True),
+        ]:
+            result = self.result(upstream={**self.upstream, 'tag_name': tag})
+            release.check_attempt(result, self.config['fork'], event, 'refs/heads/master', markers.get)
+            self.assertEqual(result['needed'], needed)
+            self.assertEqual(result.get('record_attempt') == 'true', record)
+            if record:
+                markers[f"repos/aldev814/komikku/contents/attempts/{tag}.json?ref=ireader-state"] = {'sha': 'abc'}
+                self.config['patch_revision'] += 1
+
+    def test_feature_branches_and_published_builds_do_not_record(self):
+        for result, ref in [(self.result(), 'refs/heads/test'),
+                            (self.result({'draft': False}), 'refs/heads/master')]:
+            release.check_attempt(result, self.config['fork'], 'workflow_dispatch', ref, self.fail)
+            self.assertNotIn('record_attempt', result)
+
     def test_requested_tag_is_explicitly_queried(self):
         calls = []
         def get(route):

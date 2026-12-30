@@ -35,6 +35,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       needed: ${{ steps.detect.outputs.needed }}
+      record_attempt: ${{ steps.detect.outputs.record_attempt }}
       upstream_tag: ${{ steps.detect.outputs.upstream_tag }}
       release_tag: ${{ steps.detect.outputs.release_tag }}
       patch_revision: ${{ steps.detect.outputs.patch_revision }}
@@ -54,9 +55,34 @@ jobs:
           path: release-plan.json
           retention-days: 7
 
-  build:
+  record:
     needs: detect
-    if: needs.detect.outputs.needed == 'true'
+    if: github.ref == 'refs/heads/master' && needs.detect.outputs.record_attempt == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Reserve this upstream version before starting the build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.detect.outputs.upstream_tag }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          if ! gh api "$repo/git/ref/heads/ireader-state" --silent; then
+            gh api "$repo/git/refs" -f ref=refs/heads/ireader-state -f sha="$GITHUB_SHA" --silent
+          fi
+          data=$(jq -nc --arg tag "$TAG" --arg run "$GITHUB_RUN_ID" --arg sha "$GITHUB_SHA" \
+            '{tag:$tag, run:$run, recipe:$sha}' | base64 -w0)
+          gh api --method PUT "$repo/contents/attempts/$TAG.json" -f branch=ireader-state \
+            -f message="Record first iReader attempt for $TAG" -f content="$data" --silent
+
+  build:
+    needs: [detect, record]
+    if: >-
+      !cancelled() && needs.detect.result == 'success' && needs.detect.outputs.needed == 'true' &&
+      (needs.record.result == 'success' || (needs.record.result == 'skipped' && needs.detect.outputs.record_attempt != 'true'))
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -143,7 +169,8 @@ jobs:
           retention-days: 7
 
   publish:
-    if: github.ref == 'refs/heads/master'
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/master' && needs.build.result == 'success'
     needs: [detect, build]
     runs-on: ubuntu-24.04
     timeout-minutes: 15

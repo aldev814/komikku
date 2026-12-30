@@ -57,6 +57,19 @@ def plan(config, requested_tag="", get=api):
     }
 
 
+def check_attempt(result, fork, event, ref, get=api):
+    if result["needed"] != "true" or ref != "refs/heads/master":
+        return
+    tag = quote(result["upstream_tag"], safe="")
+    marker = get(f"repos/{fork}/contents/attempts/{tag}.json?ref=ireader-state")
+    if marker:
+        if event != "workflow_dispatch":
+            print("Already attempted this upstream version. Use Run workflow to retry.")
+            result["needed"] = "false"
+    else:
+        result["record_attempt"] = "true"
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--tag", default="")
@@ -64,6 +77,7 @@ def main():
     args = parser.parse_args()
     config = json.loads((ROOT / "config.json").read_text())
     result = plan(config, args.tag)
+    check_attempt(result, config["fork"], os.getenv("GITHUB_EVENT_NAME"), os.getenv("GITHUB_REF"))
     result["patch_sha256"] = hashlib.sha256(
         b"".join(p.read_bytes() for p in sorted((ROOT / "patches").glob("*.patch")))
     ).hexdigest()

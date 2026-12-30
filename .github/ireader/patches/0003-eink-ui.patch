@@ -1,18 +1,20 @@
 diff --git a/app/src/main/java/eu/kanade/domain/ui/UiPreferences.kt b/app/src/main/java/eu/kanade/domain/ui/UiPreferences.kt
-index 3adf29d98f8ede1219f1b5a96f9ba5b390428429..03e561f0de41c75e3045bc7161941a85e8144d99 100644
+index 04770d6c8..f11fd3408 100644
 --- a/app/src/main/java/eu/kanade/domain/ui/UiPreferences.kt
 +++ b/app/src/main/java/eu/kanade/domain/ui/UiPreferences.kt
-@@ -15,6 +15,8 @@ class UiPreferences(
-     private val preferenceStore: PreferenceStore,
+@@ -16,6 +16,10 @@ class UiPreferences(
+     preferenceStore: PreferenceStore,
  ) {
  
-+    fun eInkMode() = preferenceStore.getBoolean("pref_eink_mode", false)
++    // KMK -->
++    val eInkMode: Preference<Boolean> = preferenceStore.getBoolean("pref_eink_mode", false)
++    // KMK <--
 +
-     fun themeMode() = preferenceStore.getEnum("pref_theme_mode_key", ThemeMode.SYSTEM)
+     val themeMode: Preference<ThemeMode> = preferenceStore.getEnum("pref_theme_mode_key", ThemeMode.SYSTEM)
  
-     fun appTheme() = preferenceStore.getEnum(
+     val appTheme: Preference<AppTheme> = preferenceStore.getEnum(
 diff --git a/app/src/main/java/eu/kanade/presentation/browse/ExtensionDetailsScreen.kt b/app/src/main/java/eu/kanade/presentation/browse/ExtensionDetailsScreen.kt
-index 55ff3fb238e5bdeabd5ecb6f92644edc2a45d575..744c04ca2df8d92eb85f4669154c12b68f2cad02 100644
+index 55ff3fb23..744c04ca2 100644
 --- a/app/src/main/java/eu/kanade/presentation/browse/ExtensionDetailsScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/browse/ExtensionDetailsScreen.kt
 @@ -21,14 +21,12 @@ import androidx.compose.material.icons.Icons
@@ -44,7 +46,7 @@ index 55ff3fb238e5bdeabd5ecb6f92644edc2a45d575..744c04ca2df8d92eb85f4669154c12b6
  @Composable
  fun ExtensionDetailsScreen(
 diff --git a/app/src/main/java/eu/kanade/presentation/browse/ExtensionsScreen.kt b/app/src/main/java/eu/kanade/presentation/browse/ExtensionsScreen.kt
-index 03b7108ba659d78b6c9464f1c48d0d6cf2edd2b7..d56c299a8f4d7fd6cd43c77749b6ca24adafb1bd 100644
+index e7ce0333a..d9188c74c 100644
 --- a/app/src/main/java/eu/kanade/presentation/browse/ExtensionsScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/browse/ExtensionsScreen.kt
 @@ -20,9 +20,7 @@ import androidx.compose.material.icons.outlined.Public
@@ -68,7 +70,7 @@ index 03b7108ba659d78b6c9464f1c48d0d6cf2edd2b7..d56c299a8f4d7fd6cd43c77749b6ca24
  import tachiyomi.presentation.core.components.material.padding
  import tachiyomi.presentation.core.components.material.topSmallPaddingValues
 diff --git a/app/src/main/java/eu/kanade/presentation/browse/FeedScreen.kt b/app/src/main/java/eu/kanade/presentation/browse/FeedScreen.kt
-index 1c15e4a94ccfc8646320d5ca44472d2b222073f2..81c86d0fd1a178ab6aa7df5f24aa59588881602b 100644
+index 1c15e4a94..81c86d0fd 100644
 --- a/app/src/main/java/eu/kanade/presentation/browse/FeedScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/browse/FeedScreen.kt
 @@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.width
@@ -88,7 +90,7 @@ index 1c15e4a94ccfc8646320d5ca44472d2b222073f2..81c86d0fd1a178ab6aa7df5f24aa5958
  import tachiyomi.presentation.core.components.material.padding
  import tachiyomi.presentation.core.components.material.topSmallPaddingValues
 diff --git a/app/src/main/java/eu/kanade/presentation/browse/RelatedMangasScreen.kt b/app/src/main/java/eu/kanade/presentation/browse/RelatedMangasScreen.kt
-index 78f26f9f39d6fb9ad0235eb4fcebe07294dc6a0c..71bf3ae72e99180c3e08f967f7f1d6e74f1b76da 100644
+index 78f26f9f3..71bf3ae72 100644
 --- a/app/src/main/java/eu/kanade/presentation/browse/RelatedMangasScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/browse/RelatedMangasScreen.kt
 @@ -15,7 +15,6 @@ import androidx.compose.foundation.lazy.grid.LazyGridItemScope
@@ -108,7 +110,7 @@ index 78f26f9f39d6fb9ad0235eb4fcebe07294dc6a0c..71bf3ae72e99180c3e08f967f7f1d6e7
  import tachiyomi.presentation.core.i18n.stringResource
  import tachiyomi.presentation.core.screens.EmptyScreen
 diff --git a/app/src/main/java/eu/kanade/presentation/browse/SourceFeedScreen.kt b/app/src/main/java/eu/kanade/presentation/browse/SourceFeedScreen.kt
-index 50ab99dbeb84ed7f1e5f10f6b7c235598e7a3888..6e1799ea07388974f010b68286b5a1bd7586bdf3 100644
+index 608cbceb9..e043c7cb6 100644
 --- a/app/src/main/java/eu/kanade/presentation/browse/SourceFeedScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/browse/SourceFeedScreen.kt
 @@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.items
@@ -127,7 +129,7 @@ index 50ab99dbeb84ed7f1e5f10f6b7c235598e7a3888..6e1799ea07388974f010b68286b5a1bd
  import dev.icerock.moko.resources.StringResource
  import eu.kanade.presentation.browse.components.GlobalSearchCardRow
  import eu.kanade.presentation.browse.components.GlobalSearchErrorResultItem
-@@ -40,6 +42,8 @@ import tachiyomi.presentation.core.components.material.Scaffold
+@@ -41,6 +43,8 @@ import tachiyomi.presentation.core.components.material.Scaffold
  import tachiyomi.presentation.core.components.material.topSmallPaddingValues
  import tachiyomi.presentation.core.i18n.stringResource
  import tachiyomi.presentation.core.screens.LoadingScreen
@@ -136,7 +138,7 @@ index 50ab99dbeb84ed7f1e5f10f6b7c235598e7a3888..6e1799ea07388974f010b68286b5a1bd
  import tachiyomi.presentation.core.util.plus
  
  sealed class SourceFeedUI {
-@@ -162,6 +166,7 @@ fun SourceFeedScreen(
+@@ -163,6 +167,7 @@ fun SourceFeedScreen(
          floatingActionButton = {
              // KMK -->
              SmallExtendedFloatingActionButton(
@@ -145,7 +147,7 @@ index 50ab99dbeb84ed7f1e5f10f6b7c235598e7a3888..6e1799ea07388974f010b68286b5a1bd
                      Text(
                          text = if (hasFilters) {
 diff --git a/app/src/main/java/eu/kanade/presentation/browse/SourcesScreen.kt b/app/src/main/java/eu/kanade/presentation/browse/SourcesScreen.kt
-index 1b17f6385b0e5ac397f9a529281a3c89b50b9503..0ff75c0176119b5a2577193191f31e385cd02c24 100644
+index 1b17f6385..0ff75c017 100644
 --- a/app/src/main/java/eu/kanade/presentation/browse/SourcesScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/browse/SourcesScreen.kt
 @@ -14,7 +14,6 @@ import androidx.compose.foundation.verticalScroll
@@ -165,7 +167,7 @@ index 1b17f6385b0e5ac397f9a529281a3c89b50b9503..0ff75c0176119b5a2577193191f31e38
  import tachiyomi.presentation.core.components.material.padding
  import tachiyomi.presentation.core.i18n.stringResource
 diff --git a/app/src/main/java/eu/kanade/presentation/browse/components/BrowseSourceDialogs.kt b/app/src/main/java/eu/kanade/presentation/browse/components/BrowseSourceDialogs.kt
-index 00935424dac401ffc585816bfc84857d536fd263..7a6a0aac012317d518141e15b92d8caf60134c99 100644
+index 00935424d..7a6a0aac0 100644
 --- a/app/src/main/java/eu/kanade/presentation/browse/components/BrowseSourceDialogs.kt
 +++ b/app/src/main/java/eu/kanade/presentation/browse/components/BrowseSourceDialogs.kt
 @@ -1,7 +1,6 @@
@@ -185,7 +187,7 @@ index 00935424dac401ffc585816bfc84857d536fd263..7a6a0aac012317d518141e15b92d8caf
  
  @Composable
 diff --git a/app/src/main/java/eu/kanade/presentation/browse/components/BrowseSourceEHentaiList.kt b/app/src/main/java/eu/kanade/presentation/browse/components/BrowseSourceEHentaiList.kt
-index cc2db3449481a57021c51cbe05b17776e73f066f..70df44453dabb80ca5a1209c0493285c550d2e39 100644
+index cc2db3449..70df44453 100644
 --- a/app/src/main/java/eu/kanade/presentation/browse/components/BrowseSourceEHentaiList.kt
 +++ b/app/src/main/java/eu/kanade/presentation/browse/components/BrowseSourceEHentaiList.kt
 @@ -55,6 +55,7 @@ import tachiyomi.presentation.core.components.BadgeGroup
@@ -208,7 +210,7 @@ index cc2db3449481a57021c51cbe05b17776e73f066f..70df44453dabb80ca5a1209c0493285c
      // KMK <--
  
 diff --git a/app/src/main/java/eu/kanade/presentation/browse/components/BrowseSourceLoadingItem.kt b/app/src/main/java/eu/kanade/presentation/browse/components/BrowseSourceLoadingItem.kt
-index fc120ac769f9937d71a901a5794475209cd5a26d..15109c662e07f80970cae51778d1cc6a7cda092f 100644
+index fc120ac76..15109c662 100644
 --- a/app/src/main/java/eu/kanade/presentation/browse/components/BrowseSourceLoadingItem.kt
 +++ b/app/src/main/java/eu/kanade/presentation/browse/components/BrowseSourceLoadingItem.kt
 @@ -4,10 +4,10 @@ import androidx.compose.foundation.layout.Arrangement
@@ -224,7 +226,7 @@ index fc120ac769f9937d71a901a5794475209cd5a26d..15109c662e07f80970cae51778d1cc6a
  @Composable
  internal fun BrowseSourceLoadingItem() {
 diff --git a/app/src/main/java/eu/kanade/presentation/browse/components/BulkFavoriteDialogs.kt b/app/src/main/java/eu/kanade/presentation/browse/components/BulkFavoriteDialogs.kt
-index c6351677a8d1616215bae64753de724e24e0ddae..0313c3a72ad5abfae39366c1f9d2375e4845381a 100644
+index c6351677a..0313c3a72 100644
 --- a/app/src/main/java/eu/kanade/presentation/browse/components/BulkFavoriteDialogs.kt
 +++ b/app/src/main/java/eu/kanade/presentation/browse/components/BulkFavoriteDialogs.kt
 @@ -3,7 +3,6 @@ package eu.kanade.presentation.browse.components
@@ -244,7 +246,7 @@ index c6351677a8d1616215bae64753de724e24e0ddae..0313c3a72ad5abfae39366c1f9d2375e
  
  /**
 diff --git a/app/src/main/java/eu/kanade/presentation/browse/components/FeedOrderListItem.kt b/app/src/main/java/eu/kanade/presentation/browse/components/FeedOrderListItem.kt
-index e57f62a9fbfd2f142ada0001dccddb3376494617..f7e99e990cd4b9ef06a213ab623570cbf9e331b5 100644
+index e57f62a9f..f7e99e990 100644
 --- a/app/src/main/java/eu/kanade/presentation/browse/components/FeedOrderListItem.kt
 +++ b/app/src/main/java/eu/kanade/presentation/browse/components/FeedOrderListItem.kt
 @@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.padding
@@ -264,7 +266,7 @@ index e57f62a9fbfd2f142ada0001dccddb3376494617..f7e99e990cd4b9ef06a213ab623570cb
  import tachiyomi.presentation.core.i18n.stringResource
  
 diff --git a/app/src/main/java/eu/kanade/presentation/browse/components/GlobalSearchResultItems.kt b/app/src/main/java/eu/kanade/presentation/browse/components/GlobalSearchResultItems.kt
-index 610108d7723aa79ef6df5e2668c6f9096ea09a75..1cbfe738450f191724fdf70090e39b0340d48966 100644
+index 610108d77..1cbfe7384 100644
 --- a/app/src/main/java/eu/kanade/presentation/browse/components/GlobalSearchResultItems.kt
 +++ b/app/src/main/java/eu/kanade/presentation/browse/components/GlobalSearchResultItems.kt
 @@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.size
@@ -284,7 +286,7 @@ index 610108d7723aa79ef6df5e2668c6f9096ea09a75..1cbfe738450f191724fdf70090e39b03
  import tachiyomi.presentation.core.i18n.stringResource
  
 diff --git a/app/src/main/java/eu/kanade/presentation/browse/components/SourceFeedDialogs.kt b/app/src/main/java/eu/kanade/presentation/browse/components/SourceFeedDialogs.kt
-index e18d3eb20a72d9e3c162e4edec2a4a9404f9150b..5b7dd999b8f721d8b78309d6f3438caecd5a4c00 100644
+index e18d3eb20..5b7dd999b 100644
 --- a/app/src/main/java/eu/kanade/presentation/browse/components/SourceFeedDialogs.kt
 +++ b/app/src/main/java/eu/kanade/presentation/browse/components/SourceFeedDialogs.kt
 @@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
@@ -304,7 +306,7 @@ index e18d3eb20a72d9e3c162e4edec2a4a9404f9150b..5b7dd999b8f721d8b78309d6f3438cae
  
  @Composable
 diff --git a/app/src/main/java/eu/kanade/presentation/category/components/CategoryDialogs.kt b/app/src/main/java/eu/kanade/presentation/category/components/CategoryDialogs.kt
-index 723cc6e99acf072ab1cee0ca0fe8ae266901414f..3380b4f3c75e600290e77e85ae7168d5a36ef4ea 100644
+index 723cc6e99..3380b4f3c 100644
 --- a/app/src/main/java/eu/kanade/presentation/category/components/CategoryDialogs.kt
 +++ b/app/src/main/java/eu/kanade/presentation/category/components/CategoryDialogs.kt
 @@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
@@ -324,7 +326,7 @@ index 723cc6e99acf072ab1cee0ca0fe8ae266901414f..3380b4f3c75e600290e77e85ae7168d5
  import tachiyomi.presentation.core.i18n.stringResource
  import kotlin.time.Duration.Companion.seconds
 diff --git a/app/src/main/java/eu/kanade/presentation/category/components/CategoryFloatingActionButton.kt b/app/src/main/java/eu/kanade/presentation/category/components/CategoryFloatingActionButton.kt
-index bb246b066c15fea7577c5b0e400beb4d00613352..85d90a87c04b8822cab4a5f07b95ea1baef33a63 100644
+index bb246b066..85d90a87c 100644
 --- a/app/src/main/java/eu/kanade/presentation/category/components/CategoryFloatingActionButton.kt
 +++ b/app/src/main/java/eu/kanade/presentation/category/components/CategoryFloatingActionButton.kt
 @@ -3,13 +3,17 @@ package eu.kanade.presentation.category.components
@@ -354,7 +356,7 @@ index bb246b066c15fea7577c5b0e400beb4d00613352..85d90a87c04b8822cab4a5f07b95ea1b
          icon = { Icon(imageVector = Icons.Outlined.Add, contentDescription = null) },
          onClick = onCreate,
 diff --git a/app/src/main/java/eu/kanade/presentation/category/components/CategoryListItem.kt b/app/src/main/java/eu/kanade/presentation/category/components/CategoryListItem.kt
-index 8611831167a11ff10356dfff331acfdd1fa787f8..5d6c419225f88a422f2e1e72e75b9217d2c8d9df 100644
+index 861183116..5d6c41922 100644
 --- a/app/src/main/java/eu/kanade/presentation/category/components/CategoryListItem.kt
 +++ b/app/src/main/java/eu/kanade/presentation/category/components/CategoryListItem.kt
 @@ -10,7 +10,6 @@ import androidx.compose.material.icons.outlined.DragHandle
@@ -374,18 +376,18 @@ index 8611831167a11ff10356dfff331acfdd1fa787f8..5d6c419225f88a422f2e1e72e75b9217
  import tachiyomi.presentation.core.i18n.stringResource
  
 diff --git a/app/src/main/java/eu/kanade/presentation/category/components/biometric/BiometricTimesListItem.kt b/app/src/main/java/eu/kanade/presentation/category/components/biometric/BiometricTimesListItem.kt
-index f1ffcb8ce6c0aeac075a2e2f04f37390f2674df6..78b4dc832db983ad830bdace77a799622d5fc94f 100644
+index 139b91b6a..3ae798be8 100644
 --- a/app/src/main/java/eu/kanade/presentation/category/components/biometric/BiometricTimesListItem.kt
 +++ b/app/src/main/java/eu/kanade/presentation/category/components/biometric/BiometricTimesListItem.kt
-@@ -8,7 +8,6 @@ import androidx.compose.material.icons.Icons
+@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.padding
+ import androidx.compose.material.icons.Icons
  import androidx.compose.material.icons.automirrored.outlined.Label
  import androidx.compose.material.icons.outlined.Delete
- import androidx.compose.material.icons.outlined.Label
 -import androidx.compose.material3.ElevatedCard
  import androidx.compose.material3.Icon
  import androidx.compose.material3.IconButton
  import androidx.compose.material3.MaterialTheme
-@@ -17,6 +16,7 @@ import androidx.compose.runtime.Composable
+@@ -16,6 +15,7 @@ import androidx.compose.runtime.Composable
  import androidx.compose.ui.Alignment
  import androidx.compose.ui.Modifier
  import eu.kanade.tachiyomi.ui.category.biometric.TimeRangeItem
@@ -394,18 +396,18 @@ index f1ffcb8ce6c0aeac075a2e2f04f37390f2674df6..78b4dc832db983ad830bdace77a79962
  
  @Composable
 diff --git a/app/src/main/java/eu/kanade/presentation/category/components/genre/SortTagListItem.kt b/app/src/main/java/eu/kanade/presentation/category/components/genre/SortTagListItem.kt
-index 41045f18a071558d6db31c514966e29d2eefe5d9..1d58b9134b8f8c9bfb4ef47f4219f1b81b6cf015 100644
+index 0a1dbd13a..f0bb0f979 100644
 --- a/app/src/main/java/eu/kanade/presentation/category/components/genre/SortTagListItem.kt
 +++ b/app/src/main/java/eu/kanade/presentation/category/components/genre/SortTagListItem.kt
-@@ -10,7 +10,6 @@ import androidx.compose.material.icons.outlined.ArrowDropDown
+@@ -9,7 +9,6 @@ import androidx.compose.material.icons.automirrored.outlined.Label
+ import androidx.compose.material.icons.outlined.ArrowDropDown
  import androidx.compose.material.icons.outlined.ArrowDropUp
  import androidx.compose.material.icons.outlined.Delete
- import androidx.compose.material.icons.outlined.Label
 -import androidx.compose.material3.ElevatedCard
  import androidx.compose.material3.Icon
  import androidx.compose.material3.IconButton
  import androidx.compose.material3.MaterialTheme
-@@ -18,6 +17,7 @@ import androidx.compose.material3.Text
+@@ -17,6 +16,7 @@ import androidx.compose.material3.Text
  import androidx.compose.runtime.Composable
  import androidx.compose.ui.Alignment
  import androidx.compose.ui.Modifier
@@ -414,18 +416,18 @@ index 41045f18a071558d6db31c514966e29d2eefe5d9..1d58b9134b8f8c9bfb4ef47f4219f1b8
  
  @Composable
 diff --git a/app/src/main/java/eu/kanade/presentation/category/components/sources/SourceCategoryListItem.kt b/app/src/main/java/eu/kanade/presentation/category/components/sources/SourceCategoryListItem.kt
-index 8e10a2544692d5f2e615d77041643b7ba1e82dc3..c751e0cc1e68acc885a6cf8d3f8abdafea587778 100644
+index 8741355ed..2f50530f1 100644
 --- a/app/src/main/java/eu/kanade/presentation/category/components/sources/SourceCategoryListItem.kt
 +++ b/app/src/main/java/eu/kanade/presentation/category/components/sources/SourceCategoryListItem.kt
-@@ -10,7 +10,6 @@ import androidx.compose.material.icons.automirrored.outlined.Label
+@@ -9,7 +9,6 @@ import androidx.compose.material.icons.Icons
+ import androidx.compose.material.icons.automirrored.outlined.Label
  import androidx.compose.material.icons.outlined.Delete
  import androidx.compose.material.icons.outlined.Edit
- import androidx.compose.material.icons.outlined.Label
 -import androidx.compose.material3.ElevatedCard
  import androidx.compose.material3.Icon
  import androidx.compose.material3.IconButton
  import androidx.compose.material3.MaterialTheme
-@@ -18,6 +17,7 @@ import androidx.compose.material3.Text
+@@ -17,6 +16,7 @@ import androidx.compose.material3.Text
  import androidx.compose.runtime.Composable
  import androidx.compose.ui.Alignment
  import androidx.compose.ui.Modifier
@@ -434,7 +436,7 @@ index 8e10a2544692d5f2e615d77041643b7ba1e82dc3..c751e0cc1e68acc885a6cf8d3f8abdaf
  
  @Composable
 diff --git a/app/src/main/java/eu/kanade/presentation/components/AdaptiveSheet.kt b/app/src/main/java/eu/kanade/presentation/components/AdaptiveSheet.kt
-index a5916d26829b1989ad6c9ebd3633f4dc5816db22..b51bbbd7950e723c7407b5add5cb2908e1c1b2a2 100644
+index a5916d268..b51bbbd79 100644
 --- a/app/src/main/java/eu/kanade/presentation/components/AdaptiveSheet.kt
 +++ b/app/src/main/java/eu/kanade/presentation/components/AdaptiveSheet.kt
 @@ -14,6 +14,7 @@ import cafe.adriel.voyager.core.screen.Screen
@@ -454,7 +456,7 @@ index a5916d26829b1989ad6c9ebd3633f4dc5816db22..b51bbbd7950e723c7407b5add5cb2908
              isTabletUi = isTabletUi,
              enableSwipeDismiss = enableSwipeDismiss,
 diff --git a/app/src/main/java/eu/kanade/presentation/components/Banners.kt b/app/src/main/java/eu/kanade/presentation/components/Banners.kt
-index a147d7ff435c05ddb7515d689d23ccd319681c74..4821a2ed47d19592a45f14c53c7573efe56d70d8 100644
+index a147d7ff4..4821a2ed4 100644
 --- a/app/src/main/java/eu/kanade/presentation/components/Banners.kt
 +++ b/app/src/main/java/eu/kanade/presentation/components/Banners.kt
 @@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.requiredSize
@@ -474,7 +476,7 @@ index a147d7ff435c05ddb7515d689d23ccd319681c74..4821a2ed47d19592a45f14c53c7573ef
  import java.math.RoundingMode
  import java.text.NumberFormat
 diff --git a/app/src/main/java/eu/kanade/presentation/components/BulkSelectionToolbar.kt b/app/src/main/java/eu/kanade/presentation/components/BulkSelectionToolbar.kt
-index 653b0f2a1d8ff7f624df1a223cb5dbde2cf165ba..00b660868ac360650756758d928eac20cd14f383 100644
+index 653b0f2a1..00b660868 100644
 --- a/app/src/main/java/eu/kanade/presentation/components/BulkSelectionToolbar.kt
 +++ b/app/src/main/java/eu/kanade/presentation/components/BulkSelectionToolbar.kt
 @@ -6,7 +6,6 @@ import androidx.compose.material.icons.Icons
@@ -494,7 +496,7 @@ index 653b0f2a1d8ff7f624df1a223cb5dbde2cf165ba..00b660868ac360650756758d928eac20
  
  @Composable
 diff --git a/app/src/main/java/eu/kanade/presentation/components/DropdownMenu.kt b/app/src/main/java/eu/kanade/presentation/components/DropdownMenu.kt
-index 32b28c58afeadae271750ff4ac7a1210f24af812..21c7e5a9f8b6599a60d05a15f29cd11ab1a9b8c6 100644
+index 32b28c58a..21c7e5a9f 100644
 --- a/app/src/main/java/eu/kanade/presentation/components/DropdownMenu.kt
 +++ b/app/src/main/java/eu/kanade/presentation/components/DropdownMenu.kt
 @@ -23,6 +23,8 @@ import androidx.compose.ui.unit.dp
@@ -517,7 +519,7 @@ index 32b28c58afeadae271750ff4ac7a1210f24af812..21c7e5a9f8b6599a60d05a15f29cd11a
          properties = properties,
          content = content,
 diff --git a/app/src/main/java/eu/kanade/presentation/components/TabbedDialog.kt b/app/src/main/java/eu/kanade/presentation/components/TabbedDialog.kt
-index 69b58c61682b260b4272035152053b0bc2a43ddc..af23293a3670a6bcf15eb4451e4b23dbab978926 100644
+index 69b58c616..af23293a3 100644
 --- a/app/src/main/java/eu/kanade/presentation/components/TabbedDialog.kt
 +++ b/app/src/main/java/eu/kanade/presentation/components/TabbedDialog.kt
 @@ -32,6 +32,7 @@ import kotlinx.coroutines.launch
@@ -555,7 +557,7 @@ index 69b58c61682b260b4272035152053b0bc2a43ddc..af23293a3670a6bcf15eb4451e4b23db
                  verticalAlignment = Alignment.Top,
                  pageContent = { page -> content(page) },
 diff --git a/app/src/main/java/eu/kanade/presentation/history/components/HistoryDialogs.kt b/app/src/main/java/eu/kanade/presentation/history/components/HistoryDialogs.kt
-index 1d242cdea86160e8dd872f07df12340590e1b4e0..a38faeae93b36c9acb4fad056e3609c64293e657 100644
+index 1d242cdea..a38faeae9 100644
 --- a/app/src/main/java/eu/kanade/presentation/history/components/HistoryDialogs.kt
 +++ b/app/src/main/java/eu/kanade/presentation/history/components/HistoryDialogs.kt
 @@ -2,7 +2,6 @@ package eu.kanade.presentation.history.components
@@ -575,7 +577,7 @@ index 1d242cdea86160e8dd872f07df12340590e1b4e0..a38faeae93b36c9acb4fad056e3609c6
  import tachiyomi.presentation.core.i18n.stringResource
  
 diff --git a/app/src/main/java/eu/kanade/presentation/history/components/HistoryFilterDialog.kt b/app/src/main/java/eu/kanade/presentation/history/components/HistoryFilterDialog.kt
-index 5d0a9ad39571d5eaed36667f82f08b5994bada15..0027497bcb340e4b926e921a257209c5307357e7 100644
+index a22e35088..c7eae5aef 100644
 --- a/app/src/main/java/eu/kanade/presentation/history/components/HistoryFilterDialog.kt
 +++ b/app/src/main/java/eu/kanade/presentation/history/components/HistoryFilterDialog.kt
 @@ -11,7 +11,6 @@ import androidx.compose.foundation.rememberScrollState
@@ -595,7 +597,7 @@ index 5d0a9ad39571d5eaed36667f82f08b5994bada15..0027497bcb340e4b926e921a257209c5
  @Composable
  fun HistoryFilterDialog(
 diff --git a/app/src/main/java/eu/kanade/presentation/library/DeleteLibraryMangaDialog.kt b/app/src/main/java/eu/kanade/presentation/library/DeleteLibraryMangaDialog.kt
-index 9d4c7c98eb115c6cbe13c4b032778d2d22354e12..c7997be9844855c5888e91ef7769bc48334e985b 100644
+index 9d4c7c98e..c7997be98 100644
 --- a/app/src/main/java/eu/kanade/presentation/library/DeleteLibraryMangaDialog.kt
 +++ b/app/src/main/java/eu/kanade/presentation/library/DeleteLibraryMangaDialog.kt
 @@ -1,7 +1,6 @@
@@ -615,7 +617,7 @@ index 9d4c7c98eb115c6cbe13c4b032778d2d22354e12..c7997be9844855c5888e91ef7769bc48
  
  @Composable
 diff --git a/app/src/main/java/eu/kanade/presentation/library/components/CommonMangaItem.kt b/app/src/main/java/eu/kanade/presentation/library/components/CommonMangaItem.kt
-index 5485474ecaab9dadde1688bb3a69e714ce05b5b4..477a77a45079a430865b02aef117adc86ab877ea 100644
+index 5485474ec..477a77a45 100644
 --- a/app/src/main/java/eu/kanade/presentation/library/components/CommonMangaItem.kt
 +++ b/app/src/main/java/eu/kanade/presentation/library/components/CommonMangaItem.kt
 @@ -48,6 +48,7 @@ import exh.debug.DebugToggles
@@ -697,7 +699,7 @@ index 5485474ecaab9dadde1688bb3a69e714ce05b5b4..477a77a45079a430865b02aef117adc8
      Row(
          modifier = Modifier
 diff --git a/app/src/main/java/eu/kanade/presentation/library/components/SyncFavoritesConfirmDialog.kt b/app/src/main/java/eu/kanade/presentation/library/components/SyncFavoritesConfirmDialog.kt
-index 637f0cbe89c1d089e23d475a1c8a63c40fbfb24e..8747813fb07f49cf965f87c46e542da59138e79f 100644
+index 637f0cbe8..8747813fb 100644
 --- a/app/src/main/java/eu/kanade/presentation/library/components/SyncFavoritesConfirmDialog.kt
 +++ b/app/src/main/java/eu/kanade/presentation/library/components/SyncFavoritesConfirmDialog.kt
 @@ -1,12 +1,12 @@
@@ -715,7 +717,7 @@ index 637f0cbe89c1d089e23d475a1c8a63c40fbfb24e..8747813fb07f49cf965f87c46e542da5
  
  @Composable
 diff --git a/app/src/main/java/eu/kanade/presentation/library/components/SyncFavoritesProgressDialog.kt b/app/src/main/java/eu/kanade/presentation/library/components/SyncFavoritesProgressDialog.kt
-index 1f62ac4a3d63ea2b6eb98fc3e1ced50943352d08..5f6743bab55003a5c653bb1f05a2d62cac1ff1df 100644
+index 1f62ac4a3..5f6743bab 100644
 --- a/app/src/main/java/eu/kanade/presentation/library/components/SyncFavoritesProgressDialog.kt
 +++ b/app/src/main/java/eu/kanade/presentation/library/components/SyncFavoritesProgressDialog.kt
 @@ -3,7 +3,6 @@ package eu.kanade.presentation.library.components
@@ -735,7 +737,7 @@ index 1f62ac4a3d63ea2b6eb98fc3e1ced50943352d08..5f6743bab55003a5c653bb1f05a2d62c
  
  data class SyncFavoritesProgressProperties(
 diff --git a/app/src/main/java/eu/kanade/presentation/library/components/SyncFavoritesWarningDialog.kt b/app/src/main/java/eu/kanade/presentation/library/components/SyncFavoritesWarningDialog.kt
-index e0ed6fe010ff5a49088351a19599a32f981c320f..233c899b12997c2972427c91416e8a66d2712567 100644
+index e0ed6fe01..233c899b1 100644
 --- a/app/src/main/java/eu/kanade/presentation/library/components/SyncFavoritesWarningDialog.kt
 +++ b/app/src/main/java/eu/kanade/presentation/library/components/SyncFavoritesWarningDialog.kt
 @@ -3,7 +3,6 @@ package eu.kanade.presentation.library.components
@@ -755,7 +757,7 @@ index e0ed6fe010ff5a49088351a19599a32f981c320f..233c899b12997c2972427c91416e8a66
  
  @Composable
 diff --git a/app/src/main/java/eu/kanade/presentation/manga/ChapterSettingsDialog.kt b/app/src/main/java/eu/kanade/presentation/manga/ChapterSettingsDialog.kt
-index 29def7b752bfd4cc0851438f96bb97a53c065895..7e5087ce652c7841238ceeff680fff9d3db58d01 100644
+index dc6491c87..20c4a4404 100644
 --- a/app/src/main/java/eu/kanade/presentation/manga/ChapterSettingsDialog.kt
 +++ b/app/src/main/java/eu/kanade/presentation/manga/ChapterSettingsDialog.kt
 @@ -11,7 +11,6 @@ import androidx.compose.foundation.rememberScrollState
@@ -775,7 +777,7 @@ index 29def7b752bfd4cc0851438f96bb97a53c065895..7e5087ce652c7841238ceeff680fff9d
  import tachiyomi.presentation.core.theme.active
  import uy.kohesive.injekt.Injekt
 diff --git a/app/src/main/java/eu/kanade/presentation/manga/MangaScreen.kt b/app/src/main/java/eu/kanade/presentation/manga/MangaScreen.kt
-index 02af374e1ddfbd185b9a9b09ee253355e3b93ad5..0bbf7fb1816f8c22183db3501ae1dd6cab046634 100644
+index 0e0d1f533..770d3c4df 100644
 --- a/app/src/main/java/eu/kanade/presentation/manga/MangaScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/manga/MangaScreen.kt
 @@ -26,6 +26,7 @@ import androidx.compose.foundation.verticalScroll
@@ -820,7 +822,7 @@ index 02af374e1ddfbd185b9a9b09ee253355e3b93ad5..0bbf7fb1816f8c22183db3501ae1dd6c
                      val isReading = remember(state.chapters) {
                          state.chapters.fastAny { it.chapter.read }
 diff --git a/app/src/main/java/eu/kanade/presentation/manga/components/ChapterDownloadIndicator.kt b/app/src/main/java/eu/kanade/presentation/manga/components/ChapterDownloadIndicator.kt
-index e06ec19081eb908e41126f783977d21a5fa8c8af..fad3ea34f875475601d5d852cf554240d8dd4b55 100644
+index a82b1ec74..b9e427a4d 100644
 --- a/app/src/main/java/eu/kanade/presentation/manga/components/ChapterDownloadIndicator.kt
 +++ b/app/src/main/java/eu/kanade/presentation/manga/components/ChapterDownloadIndicator.kt
 @@ -9,7 +9,6 @@ import androidx.compose.material.icons.Icons
@@ -840,7 +842,7 @@ index e06ec19081eb908e41126f783977d21a5fa8c8af..fad3ea34f875475601d5d852cf554240
  import tachiyomi.presentation.core.i18n.stringResource
  import tachiyomi.presentation.core.util.secondaryItemAlpha
 diff --git a/app/src/main/java/eu/kanade/presentation/manga/components/MangaCover.kt b/app/src/main/java/eu/kanade/presentation/manga/components/MangaCover.kt
-index 287f4a849eb5a47e95f0ab6e3ccb3d8d84408ca8..28ec11695ff6d2bd742370f7fc4351da3d6e8477 100644
+index 287f4a849..28ec11695 100644
 --- a/app/src/main/java/eu/kanade/presentation/manga/components/MangaCover.kt
 +++ b/app/src/main/java/eu/kanade/presentation/manga/components/MangaCover.kt
 @@ -9,7 +9,6 @@ import androidx.compose.foundation.clickable
@@ -908,7 +910,7 @@ index 287f4a849eb5a47e95f0ab6e3ccb3d8d84408ca8..28ec11695ff6d2bd742370f7fc4351da
              )
          }
 diff --git a/app/src/main/java/eu/kanade/presentation/manga/components/MangaDialogs.kt b/app/src/main/java/eu/kanade/presentation/manga/components/MangaDialogs.kt
-index 36be048082a9346b618a747534fe9b8c610779a2..faeca5797757a5fb9e75b62bcce20f61598f756d 100644
+index 36be04808..faeca5797 100644
 --- a/app/src/main/java/eu/kanade/presentation/manga/components/MangaDialogs.kt
 +++ b/app/src/main/java/eu/kanade/presentation/manga/components/MangaDialogs.kt
 @@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
@@ -928,7 +930,7 @@ index 36be048082a9346b618a747534fe9b8c610779a2..faeca5797757a5fb9e75b62bcce20f61
  import tachiyomi.presentation.core.i18n.pluralStringResource
  import tachiyomi.presentation.core.i18n.stringResource
 diff --git a/app/src/main/java/eu/kanade/presentation/manga/components/MangaInfoHeader.kt b/app/src/main/java/eu/kanade/presentation/manga/components/MangaInfoHeader.kt
-index 65bb7dfb5dc4d7ba86f95a31fb1a43b001dd7b00..b0d2e00f61ed5757671f317056f753235436ce72 100644
+index d23f1e8b2..127fd13db 100644
 --- a/app/src/main/java/eu/kanade/presentation/manga/components/MangaInfoHeader.kt
 +++ b/app/src/main/java/eu/kanade/presentation/manga/components/MangaInfoHeader.kt
 @@ -109,6 +109,7 @@ import tachiyomi.presentation.core.components.material.TextButton
@@ -1049,7 +1051,7 @@ index 65bb7dfb5dc4d7ba86f95a31fb1a43b001dd7b00..b0d2e00f61ed5757671f317056f75323
                  contentDescription = stringResource(MR.strings.manga_cover),
                  onClick = onCoverClick,
 diff --git a/app/src/main/java/eu/kanade/presentation/manga/components/PagePreviews.kt b/app/src/main/java/eu/kanade/presentation/manga/components/PagePreviews.kt
-index 95e45ede481a6911722c66db562ab2507414d0d3..d209ec4c22f89d5f273b7134f5e91f430508c98d 100644
+index 95e45ede4..d209ec4c2 100644
 --- a/app/src/main/java/eu/kanade/presentation/manga/components/PagePreviews.kt
 +++ b/app/src/main/java/eu/kanade/presentation/manga/components/PagePreviews.kt
 @@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
@@ -1069,7 +1071,7 @@ index 95e45ede481a6911722c66db562ab2507414d0d3..d209ec4c22f89d5f273b7134f5e91f43
  import tachiyomi.presentation.core.i18n.stringResource
  
 diff --git a/app/src/main/java/eu/kanade/presentation/manga/components/RelatedMangasRow.kt b/app/src/main/java/eu/kanade/presentation/manga/components/RelatedMangasRow.kt
-index 428a8ef2c4285c8dcd60e3588e5782eb25cd8619..603ca6b07fc46b70c3b5923ec553b6166c47f5ee 100644
+index 428a8ef2c..603ca6b07 100644
 --- a/app/src/main/java/eu/kanade/presentation/manga/components/RelatedMangasRow.kt
 +++ b/app/src/main/java/eu/kanade/presentation/manga/components/RelatedMangasRow.kt
 @@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.size
@@ -1089,7 +1091,7 @@ index 428a8ef2c4285c8dcd60e3588e5782eb25cd8619..603ca6b07fc46b70c3b5923ec553b616
  
  @Composable
 diff --git a/app/src/main/java/eu/kanade/presentation/manga/components/ScanlatorFilterDialog.kt b/app/src/main/java/eu/kanade/presentation/manga/components/ScanlatorFilterDialog.kt
-index 994ee0b1c28cdc1854506c78bcc265b6d6c74174..4e69d303be7c50672d7cf91c077fc7dabf0f3a9c 100644
+index 994ee0b1c..4e69d303b 100644
 --- a/app/src/main/java/eu/kanade/presentation/manga/components/ScanlatorFilterDialog.kt
 +++ b/app/src/main/java/eu/kanade/presentation/manga/components/ScanlatorFilterDialog.kt
 @@ -13,7 +13,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
@@ -1109,7 +1111,7 @@ index 994ee0b1c28cdc1854506c78bcc265b6d6c74174..4e69d303be7c50672d7cf91c077fc7da
  import tachiyomi.presentation.core.components.material.padding
  import tachiyomi.presentation.core.i18n.stringResource
 diff --git a/app/src/main/java/eu/kanade/presentation/more/onboarding/PermissionStep.kt b/app/src/main/java/eu/kanade/presentation/more/onboarding/PermissionStep.kt
-index c7e8bd8ae7d35f697a856ef8ebae1da2646d44c2..a6432f31d74f702f52ddaa9f369d652546dda00b 100644
+index 8eccb5f5e..0097244dc 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/onboarding/PermissionStep.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/onboarding/PermissionStep.kt
 @@ -19,7 +19,6 @@ import androidx.compose.material3.ListItem
@@ -1129,7 +1131,7 @@ index c7e8bd8ae7d35f697a856ef8ebae1da2646d44c2..a6432f31d74f702f52ddaa9f369d6525
  internal class PermissionStep : OnboardingStep {
  
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/ConfigureExhDialog.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/ConfigureExhDialog.kt
-index 0ab22f6cfb30467c90ec21099a45dc7f285a6d09..8076de36d5c73a3e2c72b75f7a70d99ac29337f8 100644
+index 94f93a354..30d2c02d9 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/ConfigureExhDialog.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/ConfigureExhDialog.kt
 @@ -1,6 +1,5 @@
@@ -1148,7 +1150,7 @@ index 0ab22f6cfb30467c90ec21099a45dc7f285a6d09..8076de36d5c73a3e2c72b75f7a70d99a
  import uy.kohesive.injekt.Injekt
  import uy.kohesive.injekt.api.get
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsAdvancedScreen.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsAdvancedScreen.kt
-index 3e20d13e020246271f93180d5464c74156257ffe..6eaffb38a30ce25737489901f36bd539dc22e25a 100644
+index 799284a77..a6ac23b98 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsAdvancedScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsAdvancedScreen.kt
 @@ -10,7 +10,6 @@ import android.widget.Toast
@@ -1159,7 +1161,7 @@ index 3e20d13e020246271f93180d5464c74156257ffe..6eaffb38a30ce25737489901f36bd539
  import androidx.compose.material3.Text
  import androidx.compose.material3.TextButton
  import androidx.compose.runtime.Composable
-@@ -99,6 +98,7 @@ import tachiyomi.i18n.MR
+@@ -100,6 +99,7 @@ import tachiyomi.i18n.MR
  import tachiyomi.i18n.kmk.KMR
  import tachiyomi.i18n.sy.SYMR
  import tachiyomi.presentation.core.components.LabeledCheckbox
@@ -1168,7 +1170,7 @@ index 3e20d13e020246271f93180d5464c74156257ffe..6eaffb38a30ce25737489901f36bd539
  import tachiyomi.presentation.core.util.collectAsState
  import uy.kohesive.injekt.Injekt
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsAppearanceScreen.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsAppearanceScreen.kt
-index 8ebe807a57cc7af7c2cb480faf79628a0a6b5d12..c24c81222a3041c153691a2fc0f8f991ae33eb0e 100644
+index 015506e0c..e3c2f4fba 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsAppearanceScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsAppearanceScreen.kt
 @@ -2,13 +2,18 @@ package eu.kanade.presentation.more.settings.screen
@@ -1191,23 +1193,23 @@ index 8ebe807a57cc7af7c2cb480faf79628a0a6b5d12..c24c81222a3041c153691a2fc0f8f991
  import cafe.adriel.voyager.navigator.LocalNavigator
  import cafe.adriel.voyager.navigator.currentOrThrow
 @@ -75,12 +80,24 @@ object SettingsAppearanceScreen : SearchableSettings {
-         val appThemePref = uiPreferences.appTheme()
+         val appThemePref = uiPreferences.appTheme
          val appTheme by appThemePref.collectAsState()
  
-+        val eInkMode by uiPreferences.eInkMode().collectAsState()
++        val eInkMode by uiPreferences.eInkMode.collectAsState()
 +
-         val amoledPref = uiPreferences.themeDarkAmoled()
+         val amoledPref = uiPreferences.themeDarkAmoled
          val amoled by amoledPref.collectAsState()
  
          return Preference.PreferenceGroup(
              title = stringResource(MR.strings.pref_category_theme),
              preferenceItems = persistentListOf(
 +                Preference.PreferenceItem.SwitchPreference(
-+                    preference = uiPreferences.eInkMode(),
++                    preference = uiPreferences.eInkMode,
 +                    title = stringResource(KMR.strings.pref_eink_mode),
 +                    subtitle = stringResource(KMR.strings.pref_eink_mode_summary),
 +                    onValueChanged = { enabled ->
-+                        uiPreferences.eInkMode().set(enabled)
++                        uiPreferences.eInkMode.set(enabled)
 +                        (context as? Activity)?.let { ActivityCompat.recreate(it) }
 +                        false
 +                    },
@@ -1271,19 +1273,19 @@ index 8ebe807a57cc7af7c2cb480faf79628a0a6b5d12..c24c81222a3041c153691a2fc0f8f991
      private fun getMangaInfoThemeGroup(
          uiPreferences: UiPreferences,
      ): Preference.PreferenceGroup {
-+        val eInkMode by uiPreferences.eInkMode().collectAsState()
++        val eInkMode by uiPreferences.eInkMode.collectAsState()
          val scope = rememberCoroutineScope()
          val mangaInfoThemeCoverBased by remember {
-             Injekt.get<UiPreferences>().themeCoverBased().asState(scope)
+             Injekt.get<UiPreferences>().themeCoverBased.asState(scope)
 @@ -169,6 +196,8 @@ object SettingsAppearanceScreen : SearchableSettings {
                  Preference.PreferenceItem.SwitchPreference(
-                     preference = uiPreferences.themeCoverBased(),
+                     preference = uiPreferences.themeCoverBased,
                      title = stringResource(KMR.strings.pref_theme_cover_based),
 +                    enabled = !eInkMode,
 +                    subtitle = if (eInkMode) stringResource(KMR.strings.pref_eink_colors_disabled) else null,
                  ),
                  Preference.PreferenceItem.ListPreference(
-                     preference = uiPreferences.themeCoverBasedStyle(),
+                     preference = uiPreferences.themeCoverBasedStyle,
 @@ -197,7 +226,7 @@ object SettingsAppearanceScreen : SearchableSettings {
                          }
                          .toImmutableMap(),
@@ -1292,9 +1294,9 @@ index 8ebe807a57cc7af7c2cb480faf79628a0a6b5d12..c24c81222a3041c153691a2fc0f8f991
 +                    enabled = !eInkMode && mangaInfoThemeCoverBased,
                  ),
                  Preference.PreferenceItem.SwitchPreference(
-                     preference = uiPreferences.usePanoramaCoverMangaInfo(),
+                     preference = uiPreferences.usePanoramaCoverMangaInfo,
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsConnectionScreen.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsConnectionScreen.kt
-index 5e0c64fc478fd076c15098a7cefc6ff6d870d0e3..9da6f9b75672f5c1e012f39361b65abb858c94ef 100644
+index 5e0c64fc4..9da6f9b75 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsConnectionScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsConnectionScreen.kt
 @@ -11,7 +11,6 @@ import androidx.compose.material.icons.Icons
@@ -1314,7 +1316,7 @@ index 5e0c64fc478fd076c15098a7cefc6ff6d870d0e3..9da6f9b75672f5c1e012f39361b65abb
  import uy.kohesive.injekt.Injekt
  import uy.kohesive.injekt.api.get
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsDataScreen.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsDataScreen.kt
-index 150c2b0046f16eda6f4922f376374fcb0818d81d..a164a1fbe72a78764c3cbf6d07f160f4484b5951 100644
+index e67d70e8b..01cd8764e 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsDataScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsDataScreen.kt
 @@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.padding
@@ -1334,7 +1336,7 @@ index 150c2b0046f16eda6f4922f376374fcb0818d81d..a164a1fbe72a78764c3cbf6d07f160f4
  import tachiyomi.presentation.core.util.collectAsState
  import uy.kohesive.injekt.Injekt
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsDiscordAccountsScreen.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsDiscordAccountsScreen.kt
-index 853bb29b3a600467a8b137b5f28baa06e79fd826..8ae73ef7d39a3302b3783b3455f8ee1b5d2acb2d 100644
+index a9837e921..4db3e646c 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsDiscordAccountsScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsDiscordAccountsScreen.kt
 @@ -16,7 +16,6 @@ import androidx.compose.material.icons.Icons
@@ -1354,7 +1356,7 @@ index 853bb29b3a600467a8b137b5f28baa06e79fd826..8ae73ef7d39a3302b3783b3455f8ee1b
  import tachiyomi.presentation.core.i18n.stringResource
  import uy.kohesive.injekt.Injekt
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsDiscordScreen.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsDiscordScreen.kt
-index 143e5cc67b77e3c9ca569e858620b3f45ca7ae05..597661b185fdd11fd5180bc69216d0b9c445238f 100644
+index 4a654e9f4..e36e5e6e5 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsDiscordScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsDiscordScreen.kt
 @@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
@@ -1374,7 +1376,7 @@ index 143e5cc67b77e3c9ca569e858620b3f45ca7ae05..597661b185fdd11fd5180bc69216d0b9
  import tachiyomi.presentation.core.i18n.stringResource
  import tachiyomi.presentation.core.util.collectAsState
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsEhScreen.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsEhScreen.kt
-index 20a9c5b4265d099c8f42f0a27cffb1163d6b25cb..09c02baf5c9892cbd334bc97b744d3a4e30f7c3c 100644
+index 5ed02b7db..200e3ce10 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsEhScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsEhScreen.kt
 @@ -19,13 +19,11 @@ import androidx.compose.foundation.rememberScrollState
@@ -1408,7 +1410,7 @@ index 20a9c5b4265d099c8f42f0a27cffb1163d6b25cb..09c02baf5c9892cbd334bc97b744d3a4
  object SettingsEhScreen : SearchableSettings {
      @Suppress("unused")
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsMangadexScreen.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsMangadexScreen.kt
-index 73bc582f619067c4ccabd43f8c5fce66d29c554a..6fd01756e2a237e5d7cba7592d396f821bd672cc 100644
+index 87b689ead..971d692f7 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsMangadexScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsMangadexScreen.kt
 @@ -9,7 +9,6 @@ import androidx.compose.foundation.rememberScrollState
@@ -1428,7 +1430,7 @@ index 73bc582f619067c4ccabd43f8c5fce66d29c554a..6fd01756e2a237e5d7cba7592d396f82
  import tachiyomi.presentation.core.i18n.stringResource
  import tachiyomi.presentation.core.util.collectAsState
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsSecurityScreen.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsSecurityScreen.kt
-index 0ef3a2e179c82ab5916f03948b7eae1eb3f43f8f..c54511aec71d949073d16d56a079342087a38089 100644
+index d0a1c1668..1344735ca 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsSecurityScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsSecurityScreen.kt
 @@ -10,7 +10,6 @@ import androidx.compose.foundation.text.KeyboardOptions
@@ -1448,7 +1450,7 @@ index 0ef3a2e179c82ab5916f03948b7eae1eb3f43f8f..c54511aec71d949073d16d56a0793420
  import tachiyomi.presentation.core.i18n.stringResource
  import tachiyomi.presentation.core.util.collectAsState
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsTrackingScreen.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsTrackingScreen.kt
-index 4d491ea56d131e689f8d240864119149e9ea566c..d1205da2f70d11a49fa8eb3c6e4956cac8fb06f4 100644
+index 01f45db71..e2dfa5e63 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsTrackingScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsTrackingScreen.kt
 @@ -12,7 +12,6 @@ import androidx.compose.material.icons.automirrored.outlined.HelpOutline
@@ -1468,7 +1470,7 @@ index 4d491ea56d131e689f8d240864119149e9ea566c..d1205da2f70d11a49fa8eb3c6e4956ca
  import tachiyomi.presentation.core.i18n.stringResource
  import uy.kohesive.injekt.Injekt
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/about/AboutScreen.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/about/AboutScreen.kt
-index cf8e403dd328611278ff4ef3dbd275dc20a1f970..cc377d1f2b1f984c3c9bfe9024f350167aaee1a4 100644
+index a7f5beece..7b1a150e8 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/about/AboutScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/about/AboutScreen.kt
 @@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
@@ -1488,7 +1490,7 @@ index cf8e403dd328611278ff4ef3dbd275dc20a1f970..cc377d1f2b1f984c3c9bfe9024f35016
  import tachiyomi.presentation.core.components.ScrollbarLazyColumn
  import tachiyomi.presentation.core.components.material.Scaffold
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/about/WhatsNewDialog.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/about/WhatsNewDialog.kt
-index bb8f915e24a74675e663329627ac25a585384be6..bbfc81d2a15d58ae568dd054871010f289bf3065 100644
+index bb8f915e2..bbfc81d2a 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/about/WhatsNewDialog.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/about/WhatsNewDialog.kt
 @@ -2,13 +2,13 @@
@@ -1507,7 +1509,7 @@ index bb8f915e24a74675e663329627ac25a585384be6..bbfc81d2a15d58ae568dd054871010f2
  
  @Composable
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/advanced/ClearDatabaseScreen.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/advanced/ClearDatabaseScreen.kt
-index aab15bff2875efd3eb8632c36ca8c008561d5af7..eb570a516c36a22b10a6a5a66350b50abb144520 100644
+index aab15bff2..eb570a516 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/advanced/ClearDatabaseScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/advanced/ClearDatabaseScreen.kt
 @@ -11,10 +11,8 @@ import androidx.compose.foundation.lazy.items
@@ -1538,7 +1540,7 @@ index aab15bff2875efd3eb8632c36ca8c008561d5af7..eb570a516c36a22b10a6a5a66350b50a
  class ClearDatabaseScreen : Screen() {
  
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/browse/components/ExtensionStoresContent.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/browse/components/ExtensionStoresContent.kt
-index c9ad2822002d94777a694e07b0305751c94afaf6..1270cf4f8c3d7da910cfd46140a341294349f177 100644
+index c9ad28220..1270cf4f8 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/browse/components/ExtensionStoresContent.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/browse/components/ExtensionStoresContent.kt
 @@ -16,7 +16,6 @@ import androidx.compose.material.icons.outlined.Delete
@@ -1558,7 +1560,7 @@ index c9ad2822002d94777a694e07b0305751c94afaf6..1270cf4f8c3d7da910cfd46140a34129
  import tachiyomi.presentation.core.i18n.stringResource
  import tachiyomi.presentation.core.icons.CustomIcons
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/browse/components/ExtensionStoresDialogs.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/browse/components/ExtensionStoresDialogs.kt
-index 19436f17a4611ddb56078350a6da863d3272d8db..86e8ee0352f38c7859f75725367757f27fe45525 100644
+index 19436f17a..86e8ee035 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/browse/components/ExtensionStoresDialogs.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/browse/components/ExtensionStoresDialogs.kt
 @@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
@@ -1578,7 +1580,7 @@ index 19436f17a4611ddb56078350a6da863d3272d8db..86e8ee0352f38c7859f75725367757f2
  import kotlin.time.Duration.Companion.seconds
  
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/widget/AppThemePreferenceWidget.kt b/app/src/main/java/eu/kanade/presentation/more/settings/widget/AppThemePreferenceWidget.kt
-index b54d09024550d37245156fd1f09d8b1b3b5953fa..4d056fc6fcf6583371ed0d7b355f40f9c1bd4ae9 100644
+index b54d09024..4d056fc6f 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/widget/AppThemePreferenceWidget.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/widget/AppThemePreferenceWidget.kt
 @@ -58,6 +58,7 @@ import uy.kohesive.injekt.api.fullType
@@ -1631,7 +1633,7 @@ index b54d09024550d37245156fd1f09d8b1b3b5953fa..4d056fc6fcf6583371ed0d7b355f40f9
          // App Bar
          Row(
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/widget/EditTextPreferenceWidget.kt b/app/src/main/java/eu/kanade/presentation/more/settings/widget/EditTextPreferenceWidget.kt
-index 61c240f7f5499ef0eaf6bd311369462c46448422..f01c2c46ffc080db6f35b8b7ee156ddc2f99bedb 100644
+index 61c240f7f..f01c2c46f 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/widget/EditTextPreferenceWidget.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/widget/EditTextPreferenceWidget.kt
 @@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
@@ -1651,7 +1653,7 @@ index 61c240f7f5499ef0eaf6bd311369462c46448422..f01c2c46ffc080db6f35b8b7ee156ddc
  
  @Composable
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/widget/ListPreferenceWidget.kt b/app/src/main/java/eu/kanade/presentation/more/settings/widget/ListPreferenceWidget.kt
-index 7daf651688109519935d403702cec50b8d6e1b25..2eb2f0150c30ed478bdee103564881fdf562396b 100644
+index 7daf65168..2eb2f0150 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/widget/ListPreferenceWidget.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/widget/ListPreferenceWidget.kt
 @@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
@@ -1671,7 +1673,7 @@ index 7daf651688109519935d403702cec50b8d6e1b25..2eb2f0150c30ed478bdee103564881fd
  
  @Composable
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/widget/MultiSelectListPreferenceWidget.kt b/app/src/main/java/eu/kanade/presentation/more/settings/widget/MultiSelectListPreferenceWidget.kt
-index c9ac351842a4f7a5826e5dc98c7dca4102862bc1..0c2167616f423a5b9cdd7d12b522d6638f248f29 100644
+index c9ac35184..0c2167616 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/widget/MultiSelectListPreferenceWidget.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/widget/MultiSelectListPreferenceWidget.kt
 @@ -1,7 +1,6 @@
@@ -1691,7 +1693,7 @@ index c9ac351842a4f7a5826e5dc98c7dca4102862bc1..0c2167616f423a5b9cdd7d12b522d663
  
  @Composable
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/widget/SwitchPreferenceWidget.kt b/app/src/main/java/eu/kanade/presentation/more/settings/widget/SwitchPreferenceWidget.kt
-index 315c8c1490d3406dce39f2e00dfeeddcf9b37d11..ac5ea7266af373a46a8cfee6ddd701bb21cc18b4 100644
+index 315c8c149..ac5ea7266 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/widget/SwitchPreferenceWidget.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/widget/SwitchPreferenceWidget.kt
 @@ -5,13 +5,13 @@ import androidx.compose.foundation.layout.padding
@@ -1710,7 +1712,7 @@ index 315c8c1490d3406dce39f2e00dfeeddcf9b37d11..ac5ea7266af373a46a8cfee6ddd701bb
  @Composable
  fun SwitchPreferenceWidget(
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/widget/TriStateListDialog.kt b/app/src/main/java/eu/kanade/presentation/more/settings/widget/TriStateListDialog.kt
-index 4f396068ae35e51c631cb023a5aaab552f608b82..9a1d5db245aea90556e533c0a8172b004b52d999 100644
+index 4f396068a..9a1d5db24 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/widget/TriStateListDialog.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/widget/TriStateListDialog.kt
 @@ -14,7 +14,6 @@ import androidx.compose.material.icons.Icons
@@ -1730,7 +1732,7 @@ index 4f396068ae35e51c631cb023a5aaab552f608b82..9a1d5db245aea90556e533c0a8172b00
  
  private enum class State {
 diff --git a/app/src/main/java/eu/kanade/presentation/reader/ReaderPageActionsDialog.kt b/app/src/main/java/eu/kanade/presentation/reader/ReaderPageActionsDialog.kt
-index acf400d38c4c7c2997313177d980bf0c308d6458..3485fede828a2d32fba54ebc690cecaa9274eb41 100644
+index acf400d38..3485fede8 100644
 --- a/app/src/main/java/eu/kanade/presentation/reader/ReaderPageActionsDialog.kt
 +++ b/app/src/main/java/eu/kanade/presentation/reader/ReaderPageActionsDialog.kt
 @@ -9,7 +9,6 @@ import androidx.compose.material.icons.outlined.ContentCopy
@@ -1750,7 +1752,7 @@ index acf400d38c4c7c2997313177d980bf0c308d6458..3485fede828a2d32fba54ebc690cecaa
  import tachiyomi.presentation.core.i18n.stringResource
  
 diff --git a/app/src/main/java/eu/kanade/presentation/reader/appbars/ExhUtils.kt b/app/src/main/java/eu/kanade/presentation/reader/appbars/ExhUtils.kt
-index 5e193a7590faeb1cbd9782b1c3bd14bb96e11f9f..26e6dfbbd30b41ebb9cd3e2a6e7625377c5fc1d8 100644
+index 5e193a759..26e6dfbbd 100644
 --- a/app/src/main/java/eu/kanade/presentation/reader/appbars/ExhUtils.kt
 +++ b/app/src/main/java/eu/kanade/presentation/reader/appbars/ExhUtils.kt
 @@ -1,6 +1,8 @@
@@ -1798,7 +1800,7 @@ index 5e193a7590faeb1cbd9782b1c3bd14bb96e11f9f..26e6dfbbd30b41ebb9cd3e2a6e762537
                  Row(
                      Modifier
 diff --git a/app/src/main/java/eu/kanade/presentation/reader/appbars/ReaderAppBars.kt b/app/src/main/java/eu/kanade/presentation/reader/appbars/ReaderAppBars.kt
-index 73a61f58cdba3a189bc9993eacd3945fe50b6428..14b866440074dc7d21dce55ceaf303119aaad23a 100644
+index 73a61f58c..14b866440 100644
 --- a/app/src/main/java/eu/kanade/presentation/reader/appbars/ReaderAppBars.kt
 +++ b/app/src/main/java/eu/kanade/presentation/reader/appbars/ReaderAppBars.kt
 @@ -1,6 +1,8 @@
@@ -1977,7 +1979,7 @@ index 73a61f58cdba3a189bc9993eacd3945fe50b6428..14b866440074dc7d21dce55ceaf30311
                          .windowInsetsPadding(WindowInsets.navigationBars),
                      readingMode = readingMode,
 diff --git a/app/src/main/java/eu/kanade/presentation/reader/components/ChapterNavigator.kt b/app/src/main/java/eu/kanade/presentation/reader/components/ChapterNavigator.kt
-index bdbe808247a79cfd4f2c1a00bb2d0554db53f9de..6e1971bc7cb9878e61d295ffe43969e9f198cb7a 100644
+index bdbe80824..6e1971bc7 100644
 --- a/app/src/main/java/eu/kanade/presentation/reader/components/ChapterNavigator.kt
 +++ b/app/src/main/java/eu/kanade/presentation/reader/components/ChapterNavigator.kt
 @@ -20,7 +20,6 @@ import androidx.compose.material3.Icon
@@ -2040,7 +2042,7 @@ index bdbe808247a79cfd4f2c1a00bb2d0554db53f9de..6e1971bc7cb9878e61d295ffe43969e9
              ) {
 diff --git a/app/src/main/java/eu/kanade/presentation/theme/EInkMotion.kt b/app/src/main/java/eu/kanade/presentation/theme/EInkMotion.kt
 new file mode 100644
-index 0000000000000000000000000000000000000000..26f6f411636bad54378ae72f4acdee098d1b3cde
+index 000000000..2734ed490
 --- /dev/null
 +++ b/app/src/main/java/eu/kanade/presentation/theme/EInkMotion.kt
 @@ -0,0 +1,31 @@
@@ -2059,7 +2061,7 @@ index 0000000000000000000000000000000000000000..26f6f411636bad54378ae72f4acdee09
 +    WindowRecomposerPolicy.setFactory { root ->
 +        root.createLifecycleAwareWindowRecomposer(
 +            coroutineContext = EInkMotionDurationScale(
-+                enabled = { preferences.eInkMode().get() },
++                enabled = { preferences.eInkMode.get() },
 +                systemScale = {
 +                    Settings.Global.getFloat(root.context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
 +                },
@@ -2076,7 +2078,7 @@ index 0000000000000000000000000000000000000000..26f6f411636bad54378ae72f4acdee09
 +        get() = if (enabled()) 0f else systemScale()
 +}
 diff --git a/app/src/main/java/eu/kanade/presentation/theme/TachiyomiTheme.kt b/app/src/main/java/eu/kanade/presentation/theme/TachiyomiTheme.kt
-index a2dcec1ab5e9b6047c0b49bad995b10cd1999baf..dc6c52e6465eefc0552d4dce800aa63779d474e3 100644
+index 846956db7..a27732603 100644
 --- a/app/src/main/java/eu/kanade/presentation/theme/TachiyomiTheme.kt
 +++ b/app/src/main/java/eu/kanade/presentation/theme/TachiyomiTheme.kt
 @@ -1,12 +1,17 @@
@@ -2112,10 +2114,10 @@ index a2dcec1ab5e9b6047c0b49bad995b10cd1999baf..dc6c52e6465eefc0552d4dce800aa637
      content: @Composable () -> Unit,
  ) {
      val uiPreferences = Injekt.get<UiPreferences>()
-+    val eInkMode by uiPreferences.eInkMode().collectAsState()
++    val eInkMode by uiPreferences.eInkMode.collectAsState()
      BaseTachiyomiTheme(
-         appTheme = appTheme ?: uiPreferences.appTheme().get(),
-         isAmoled = amoled ?: uiPreferences.themeDarkAmoled().get(),
+         appTheme = appTheme ?: uiPreferences.appTheme.get(),
+         isAmoled = amoled ?: uiPreferences.themeDarkAmoled.get(),
 +        eInkMode = eInkMode,
          content = content,
      )
@@ -2126,24 +2128,24 @@ index a2dcec1ab5e9b6047c0b49bad995b10cd1999baf..dc6c52e6465eefc0552d4dce800aa637
  ) {
 -    if (seedColor == null) {
 -        TachiyomiTheme(appTheme, amoled, content)
-+    val eInkMode by Injekt.get<UiPreferences>().eInkMode().collectAsState()
++    val eInkMode by Injekt.get<UiPreferences>().eInkMode.collectAsState()
 +    if (!EInkStyle.useCoverColors(eInkMode, seedColor != null)) {
 +        val preferences = Injekt.get<UiPreferences>()
 +        BaseTachiyomiTheme(
-+            appTheme ?: preferences.appTheme().get(),
-+            amoled ?: preferences.themeDarkAmoled().get(),
++            appTheme ?: preferences.appTheme.get(),
++            amoled ?: preferences.themeDarkAmoled.get(),
 +            typography = typography,
 +            eInkMode = eInkMode,
 +            content = content,
 +        )
      } else {
          val uiPreferences = Injekt.get<UiPreferences>()
-         val isAmoled = amoled ?: uiPreferences.themeDarkAmoled().get()
+         val isAmoled = amoled ?: uiPreferences.themeDarkAmoled.get()
          DynamicMaterialExpressiveTheme(
 -            seedColor = seedColor,
 +            seedColor = requireNotNull(seedColor),
              isAmoled = isAmoled,
-             style = uiPreferences.themeCoverBasedStyle().get(),
+             style = uiPreferences.themeCoverBasedStyle.get(),
              typography = typography,
 @@ -84,27 +103,47 @@ fun TachiyomiPreviewTheme(
      appTheme: AppTheme = AppTheme.DEFAULT,
@@ -2204,7 +2206,7 @@ index a2dcec1ab5e9b6047c0b49bad995b10cd1999baf..dc6c52e6465eefc0552d4dce800aa637
  
  private fun getThemeColorScheme(
 diff --git a/app/src/main/java/eu/kanade/presentation/updates/UpdatesDeleteConfirmationDialog.kt b/app/src/main/java/eu/kanade/presentation/updates/UpdatesDeleteConfirmationDialog.kt
-index cd597aced2519e0b4651fe93b495f8c52cb8d58b..237fd7f3875f80910adc87f920c874fea68e6376 100644
+index cd597aced..237fd7f38 100644
 --- a/app/src/main/java/eu/kanade/presentation/updates/UpdatesDeleteConfirmationDialog.kt
 +++ b/app/src/main/java/eu/kanade/presentation/updates/UpdatesDeleteConfirmationDialog.kt
 @@ -1,10 +1,10 @@
@@ -2220,7 +2222,7 @@ index cd597aced2519e0b4651fe93b495f8c52cb8d58b..237fd7f3875f80910adc87f920c874fe
  
  @Composable
 diff --git a/app/src/main/java/eu/kanade/presentation/updates/UpdatesFilterDialog.kt b/app/src/main/java/eu/kanade/presentation/updates/UpdatesFilterDialog.kt
-index f4c6039404ba090b1d66be729602c9099308236b..76e11100eccb98f36f7f3cdc927ac6a5a5a64fb3 100644
+index 191c762c5..334b0cdb3 100644
 --- a/app/src/main/java/eu/kanade/presentation/updates/UpdatesFilterDialog.kt
 +++ b/app/src/main/java/eu/kanade/presentation/updates/UpdatesFilterDialog.kt
 @@ -11,7 +11,6 @@ import androidx.compose.foundation.rememberScrollState
@@ -2240,7 +2242,7 @@ index f4c6039404ba090b1d66be729602c9099308236b..76e11100eccb98f36f7f3cdc927ac6a5
  @Composable
  fun UpdatesFilterDialog(
 diff --git a/app/src/main/java/eu/kanade/presentation/util/Navigator.kt b/app/src/main/java/eu/kanade/presentation/util/Navigator.kt
-index 8c17e50e550ac790fbbc534d30f7d95c1ba32321..3b09666ba288d0a0df6d67132c5084a0b50921e4 100644
+index 8c17e50e5..3b09666ba 100644
 --- a/app/src/main/java/eu/kanade/presentation/util/Navigator.kt
 +++ b/app/src/main/java/eu/kanade/presentation/util/Navigator.kt
 @@ -4,6 +4,8 @@ import androidx.activity.compose.BackHandler
@@ -2286,7 +2288,7 @@ index 8c17e50e550ac790fbbc534d30f7d95c1ba32321..3b09666ba288d0a0df6d67132c5084a0
          label = "transition",
          // KMK -->
 diff --git a/app/src/main/java/eu/kanade/presentation/webview/components/IgneousDialog.kt b/app/src/main/java/eu/kanade/presentation/webview/components/IgneousDialog.kt
-index 6b4a6886fafad3c3e677156639d6f86c62d726f4..c65041ca89218438bd2b0ae64b39bb2d5d8ce3da 100644
+index 6b4a6886f..c65041ca8 100644
 --- a/app/src/main/java/eu/kanade/presentation/webview/components/IgneousDialog.kt
 +++ b/app/src/main/java/eu/kanade/presentation/webview/components/IgneousDialog.kt
 @@ -2,7 +2,6 @@ package eu.kanade.presentation.webview.components
@@ -2306,7 +2308,7 @@ index 6b4a6886fafad3c3e677156639d6f86c62d726f4..c65041ca89218438bd2b0ae64b39bb2d
  
  @Composable
 diff --git a/app/src/main/java/eu/kanade/tachiyomi/App.kt b/app/src/main/java/eu/kanade/tachiyomi/App.kt
-index abe30f9fda4f4c0d27bc9bc8eccb5b4f212194a8..69580e3778e47b635ba83013c6b6bff01412d83b 100644
+index ee4051d4f..e17fc975e 100644
 --- a/app/src/main/java/eu/kanade/tachiyomi/App.kt
 +++ b/app/src/main/java/eu/kanade/tachiyomi/App.kt
 @@ -21,6 +21,7 @@ import coil3.ImageLoader
@@ -2330,7 +2332,7 @@ index abe30f9fda4f4c0d27bc9bc8eccb5b4f212194a8..69580e3778e47b635ba83013c6b6bff0
              .launchIn(scope)
  
 +        installEInkMotionPolicy(Injekt.get())
-         setAppCompatDelegateThemeMode(Injekt.get<UiPreferences>().themeMode().get())
+         setAppCompatDelegateThemeMode(Injekt.get<UiPreferences>().themeMode.get())
  
          // KMK -->
 @@ -257,6 +260,16 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
@@ -2339,7 +2341,7 @@ index abe30f9fda4f4c0d27bc9bc8eccb5b4f212194a8..69580e3778e47b635ba83013c6b6bff0
              components {
 +                add(
 +                    Interceptor { chain ->
-+                        val request = if (Injekt.get<UiPreferences>().eInkMode().get()) {
++                        val request = if (Injekt.get<UiPreferences>().eInkMode.get()) {
 +                            chain.request.newBuilder().crossfade(false).build()
 +                        } else {
 +                            chain.request
@@ -2351,7 +2353,7 @@ index abe30f9fda4f4c0d27bc9bc8eccb5b4f212194a8..69580e3778e47b635ba83013c6b6bff0
                  add(OkHttpNetworkFetcherFactory(callFactoryLazy::value))
                  // Decoder.Factory
 diff --git a/app/src/main/java/eu/kanade/tachiyomi/ui/base/activity/BaseActivity.kt b/app/src/main/java/eu/kanade/tachiyomi/ui/base/activity/BaseActivity.kt
-index a99fdab4c1701801f5a96537367eb64fde033429..b663ca1261ce74e1db91fc71e10ac2419d9d3b95 100644
+index a99fdab4c..0c8f4bb35 100644
 --- a/app/src/main/java/eu/kanade/tachiyomi/ui/base/activity/BaseActivity.kt
 +++ b/app/src/main/java/eu/kanade/tachiyomi/ui/base/activity/BaseActivity.kt
 @@ -3,23 +3,36 @@ package eu.kanade.tachiyomi.ui.base.activity
@@ -2379,35 +2381,35 @@ index a99fdab4c1701801f5a96537367eb64fde033429..b663ca1261ce74e1db91fc71e10ac241
      }
  
      override fun onCreate(savedInstanceState: Bundle?) {
-+        appliedEInkMode = Injekt.get<UiPreferences>().eInkMode().get()
++        appliedEInkMode = Injekt.get<UiPreferences>().eInkMode.get()
          applyAppTheme(this)
          super.onCreate(savedInstanceState)
      }
 +
 +    override fun onResume() {
 +        super.onResume()
-+        if (appliedEInkMode != Injekt.get<UiPreferences>().eInkMode().get()) {
++        if (appliedEInkMode != Injekt.get<UiPreferences>().eInkMode.get()) {
 +            recreate()
 +        }
 +    }
  }
 diff --git a/app/src/main/java/eu/kanade/tachiyomi/ui/base/delegate/ThemingDelegate.kt b/app/src/main/java/eu/kanade/tachiyomi/ui/base/delegate/ThemingDelegate.kt
-index 337622f745741107624831dd7c382b8588f90c54..1bd96469c1c4b756dd9a65d11bb49ad108e6d6d8 100644
+index 64d568de8..0af5448ef 100644
 --- a/app/src/main/java/eu/kanade/tachiyomi/ui/base/delegate/ThemingDelegate.kt
 +++ b/app/src/main/java/eu/kanade/tachiyomi/ui/base/delegate/ThemingDelegate.kt
 @@ -23,6 +23,10 @@ interface ThemingDelegate {
  class ThemingDelegateImpl : ThemingDelegate {
      override fun applyAppTheme(activity: Activity) {
          val uiPreferences = Injekt.get<UiPreferences>()
-+        if (uiPreferences.eInkMode().get()) {
++        if (uiPreferences.eInkMode.get()) {
 +            activity.setTheme(R.style.Theme_Tachiyomi_EInk)
 +            return
 +        }
-         ThemingDelegate.getThemeResIds(uiPreferences.appTheme().get(), uiPreferences.themeDarkAmoled().get())
+         ThemingDelegate.getThemeResIds(uiPreferences.appTheme.get(), uiPreferences.themeDarkAmoled.get())
              .forEach(activity::setTheme)
      }
 diff --git a/app/src/main/java/eu/kanade/tachiyomi/ui/browse/extension/ExtensionsTab.kt b/app/src/main/java/eu/kanade/tachiyomi/ui/browse/extension/ExtensionsTab.kt
-index 1f4b1a244aa012bd1646bf43ba4939c2615c9db6..8be82d98995c924d13afd4390963c52ad0b7b7ad 100644
+index 1f4b1a244..8be82d989 100644
 --- a/app/src/main/java/eu/kanade/tachiyomi/ui/browse/extension/ExtensionsTab.kt
 +++ b/app/src/main/java/eu/kanade/tachiyomi/ui/browse/extension/ExtensionsTab.kt
 @@ -3,7 +3,6 @@ package eu.kanade.tachiyomi.ui.browse.extension
@@ -2427,7 +2429,7 @@ index 1f4b1a244aa012bd1646bf43ba4939c2615c9db6..8be82d98995c924d13afd4390963c52a
  
  @Composable
 diff --git a/app/src/main/java/eu/kanade/tachiyomi/ui/browse/migration/search/MigrateSourceSearchScreen.kt b/app/src/main/java/eu/kanade/tachiyomi/ui/browse/migration/search/MigrateSourceSearchScreen.kt
-index 03a0f0f608008ac7af7cbfab50d1a397d0bb2f31..e93aa2fafdfc52ec089cd6eeeaaab30215dad5a9 100644
+index 03a0f0f60..e93aa2faf 100644
 --- a/app/src/main/java/eu/kanade/tachiyomi/ui/browse/migration/search/MigrateSourceSearchScreen.kt
 +++ b/app/src/main/java/eu/kanade/tachiyomi/ui/browse/migration/search/MigrateSourceSearchScreen.kt
 @@ -3,6 +3,7 @@ package eu.kanade.tachiyomi.ui.browse.migration.search
@@ -2464,7 +2466,7 @@ index 03a0f0f608008ac7af7cbfab50d1a397d0bb2f31..e93aa2fafdfc52ec089cd6eeeaaab302
                      icon = { Icon(Icons.Outlined.FilterList, contentDescription = null) },
                      onClick = screenModel::openFilterSheet,
 diff --git a/app/src/main/java/eu/kanade/tachiyomi/ui/download/DownloadQueueScreen.kt b/app/src/main/java/eu/kanade/tachiyomi/ui/download/DownloadQueueScreen.kt
-index 756515b15ae0cfa56fc5ce86141b802be31e3d32..3e7e9ada54817aece33059a9aaec9139d17db095 100644
+index 756515b15..3e7e9ada5 100644
 --- a/app/src/main/java/eu/kanade/tachiyomi/ui/download/DownloadQueueScreen.kt
 +++ b/app/src/main/java/eu/kanade/tachiyomi/ui/download/DownloadQueueScreen.kt
 @@ -11,6 +11,7 @@ import androidx.compose.material.icons.automirrored.outlined.Sort
@@ -2493,7 +2495,7 @@ index 756515b15ae0cfa56fc5ce86141b802be31e3d32..3e7e9ada54817aece33059a9aaec9139
                          val id = if (isRunning) {
                              MR.strings.action_pause
 diff --git a/app/src/main/java/eu/kanade/tachiyomi/ui/manga/EditMangaDialog.kt b/app/src/main/java/eu/kanade/tachiyomi/ui/manga/EditMangaDialog.kt
-index 8dca7725f1b3ada8521877e11f973571795b1ac8..36039f5a1b7a15f6d3954d8fc7403b84fd5ef9d4 100644
+index 6734c7eaf..fa98ce28f 100644
 --- a/app/src/main/java/eu/kanade/tachiyomi/ui/manga/EditMangaDialog.kt
 +++ b/app/src/main/java/eu/kanade/tachiyomi/ui/manga/EditMangaDialog.kt
 @@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
@@ -2513,7 +2515,7 @@ index 8dca7725f1b3ada8521877e11f973571795b1ac8..36039f5a1b7a15f6d3954d8fc7403b84
  import tachiyomi.source.local.isLocal
  import uy.kohesive.injekt.Injekt
 diff --git a/app/src/main/java/eu/kanade/tachiyomi/ui/manga/merged/EditMergedSettingsDialog.kt b/app/src/main/java/eu/kanade/tachiyomi/ui/manga/merged/EditMergedSettingsDialog.kt
-index aa93313fe67cdd8a9dbd5eb2e464f5379fa02779..ee3562a2cf413f13bb452277b59333127fb5a90a 100644
+index aa93313fe..ee3562a2c 100644
 --- a/app/src/main/java/eu/kanade/tachiyomi/ui/manga/merged/EditMergedSettingsDialog.kt
 +++ b/app/src/main/java/eu/kanade/tachiyomi/ui/manga/merged/EditMergedSettingsDialog.kt
 @@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
@@ -2533,7 +2535,7 @@ index aa93313fe67cdd8a9dbd5eb2e464f5379fa02779..ee3562a2cf413f13bb452277b5933312
  
  @Stable
 diff --git a/app/src/main/java/eu/kanade/tachiyomi/ui/manga/track/TrackInfoDialog.kt b/app/src/main/java/eu/kanade/tachiyomi/ui/manga/track/TrackInfoDialog.kt
-index dc5760eb4250c010f53db6f25bcbfc551143ec96..a41184e09e5fc148deb0a4fc6015c73bf2be8872 100644
+index 2222391fb..b35a1d01a 100644
 --- a/app/src/main/java/eu/kanade/tachiyomi/ui/manga/track/TrackInfoDialog.kt
 +++ b/app/src/main/java/eu/kanade/tachiyomi/ui/manga/track/TrackInfoDialog.kt
 @@ -15,7 +15,6 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -2553,7 +2555,7 @@ index dc5760eb4250c010f53db6f25bcbfc551143ec96..a41184e09e5fc148deb0a4fc6015c73b
  import tachiyomi.presentation.core.components.material.AlertDialogContent
  import tachiyomi.presentation.core.components.material.padding
 diff --git a/app/src/main/java/eu/kanade/tachiyomi/ui/reader/ReaderActivity.kt b/app/src/main/java/eu/kanade/tachiyomi/ui/reader/ReaderActivity.kt
-index a29e5312e9934d2682c8c8a12820fc397fd4a388..2a24dfe9b13c6eec6fdba6bec2f1d8bf4873875c 100644
+index 7fa335f0a..d64d17e9e 100644
 --- a/app/src/main/java/eu/kanade/tachiyomi/ui/reader/ReaderActivity.kt
 +++ b/app/src/main/java/eu/kanade/tachiyomi/ui/reader/ReaderActivity.kt
 @@ -31,8 +31,6 @@ import androidx.compose.foundation.layout.Box
@@ -2578,12 +2580,12 @@ index a29e5312e9934d2682c8c8a12820fc397fd4a388..2a24dfe9b13c6eec6fdba6bec2f1d8bf
      }
  
      private fun seedColorStatic(): ComposeColor? {
-+        if (Injekt.get<UiPreferences>().eInkMode().get()) return null
++        if (Injekt.get<UiPreferences>().eInkMode.get()) return null
          return viewModel.manga?.asMangaCover()?.vibrantCoverColor?.let { ComposeColor(it) }
              ?: intent.extras?.getLong("manga")?.takeIf { it > 0 }
                  ?.let { MangaCover.vibrantCoverColorMap[it] }
 diff --git a/app/src/main/java/eu/kanade/tachiyomi/ui/reader/viewer/ReaderProgressIndicator.kt b/app/src/main/java/eu/kanade/tachiyomi/ui/reader/viewer/ReaderProgressIndicator.kt
-index 3f8e77ef76de1f775d6cdeebb2460412b430eac2..409978e6050af0bba3423bf54ef188cb3c096ded 100644
+index 9fa3d47e6..1dafb5b40 100644
 --- a/app/src/main/java/eu/kanade/tachiyomi/ui/reader/viewer/ReaderProgressIndicator.kt
 +++ b/app/src/main/java/eu/kanade/tachiyomi/ui/reader/viewer/ReaderProgressIndicator.kt
 @@ -7,7 +7,6 @@ import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
@@ -2603,7 +2605,7 @@ index 3f8e77ef76de1f775d6cdeebb2460412b430eac2..409978e6050af0bba3423bf54ef188cb
  import uy.kohesive.injekt.Injekt
  import uy.kohesive.injekt.api.get
 diff --git a/app/src/main/java/exh/debug/SettingsDebugScreen.kt b/app/src/main/java/exh/debug/SettingsDebugScreen.kt
-index 871c1910e290629c9216fac2f755a6b307197fb0..08947aae70fbebe3e06dddb9f3ed474876667e31 100644
+index 871c1910e..08947aae7 100644
 --- a/app/src/main/java/exh/debug/SettingsDebugScreen.kt
 +++ b/app/src/main/java/exh/debug/SettingsDebugScreen.kt
 @@ -23,11 +23,8 @@ import androidx.compose.foundation.lazy.items
@@ -2637,7 +2639,7 @@ index 871c1910e290629c9216fac2f755a6b307197fb0..08947aae70fbebe3e06dddb9f3ed4748
  class SettingsDebugScreen : Screen() {
  
 diff --git a/app/src/main/java/exh/pagepreview/components/PagePreviewScreen.kt b/app/src/main/java/exh/pagepreview/components/PagePreviewScreen.kt
-index 8abae74e0784f7782d1bd5b754317c7e8d04923b..c19cf0a792dfd525074ea802dc030dc0c610712b 100644
+index 8abae74e0..c19cf0a79 100644
 --- a/app/src/main/java/exh/pagepreview/components/PagePreviewScreen.kt
 +++ b/app/src/main/java/exh/pagepreview/components/PagePreviewScreen.kt
 @@ -12,7 +12,6 @@ import androidx.compose.foundation.lazy.items
@@ -2657,7 +2659,7 @@ index 8abae74e0784f7782d1bd5b754317c7e8d04923b..c19cf0a792dfd525074ea802dc030dc0
  import tachiyomi.presentation.core.components.material.topSmallPaddingValues
  import tachiyomi.presentation.core.i18n.stringResource
 diff --git a/app/src/main/java/exh/recs/batch/RecommendationSearchProgressDialog.kt b/app/src/main/java/exh/recs/batch/RecommendationSearchProgressDialog.kt
-index 816eadb7a48d7bb3109cca34319c49bd5839481f..7566674546b5ff49940eabeeb06681c2c046537b 100644
+index 816eadb7a..756667454 100644
 --- a/app/src/main/java/exh/recs/batch/RecommendationSearchProgressDialog.kt
 +++ b/app/src/main/java/exh/recs/batch/RecommendationSearchProgressDialog.kt
 @@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.padding
@@ -2679,7 +2681,7 @@ index 816eadb7a48d7bb3109cca34319c49bd5839481f..7566674546b5ff49940eabeeb06681c2
  data class RecommendationSearchProgressProperties(
      val title: String,
 diff --git a/app/src/main/java/exh/ui/batchadd/BatchAddScreen.kt b/app/src/main/java/exh/ui/batchadd/BatchAddScreen.kt
-index 3d1e7f9ea4b6a910311f07c3592c421f3ab395a9..998363cb05faa568e139724fffc79bd69611f69d 100644
+index 3d1e7f9ea..998363cb0 100644
 --- a/app/src/main/java/exh/ui/batchadd/BatchAddScreen.kt
 +++ b/app/src/main/java/exh/ui/batchadd/BatchAddScreen.kt
 @@ -12,7 +12,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
@@ -2699,7 +2701,7 @@ index 3d1e7f9ea4b6a910311f07c3592c421f3ab395a9..998363cb05faa568e139724fffc79bd6
  import tachiyomi.presentation.core.components.material.Scaffold
  import tachiyomi.presentation.core.components.material.padding
 diff --git a/app/src/main/java/exh/ui/intercept/InterceptActivity.kt b/app/src/main/java/exh/ui/intercept/InterceptActivity.kt
-index 186030108f679c5be94a1f23b2946305620f3e3e..b10f95ad3148c7becbf25066d4af1aa7878e35dd 100644
+index 186030108..b10f95ad3 100644
 --- a/app/src/main/java/exh/ui/intercept/InterceptActivity.kt
 +++ b/app/src/main/java/exh/ui/intercept/InterceptActivity.kt
 @@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Column
@@ -2719,7 +2721,7 @@ index 186030108f679c5be94a1f23b2946305620f3e3e..b10f95ad3148c7becbf25066d4af1aa7
  import uy.kohesive.injekt.Injekt
  import uy.kohesive.injekt.api.get
 diff --git a/app/src/main/java/exh/ui/smartsearch/SmartSearchScreen.kt b/app/src/main/java/exh/ui/smartsearch/SmartSearchScreen.kt
-index 854fcb46c9666ebe11fc4bdcda4a82706caffc1e..677084b1c693a9ba2f66524057e3e03d3ba00be7 100644
+index 854fcb46c..677084b1c 100644
 --- a/app/src/main/java/exh/ui/smartsearch/SmartSearchScreen.kt
 +++ b/app/src/main/java/exh/ui/smartsearch/SmartSearchScreen.kt
 @@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
@@ -2739,7 +2741,7 @@ index 854fcb46c9666ebe11fc4bdcda4a82706caffc1e..677084b1c693a9ba2f66524057e3e03d
  import tachiyomi.presentation.core.i18n.stringResource
  
 diff --git a/app/src/main/java/mihon/feature/migration/config/MigrationConfigScreen.kt b/app/src/main/java/mihon/feature/migration/config/MigrationConfigScreen.kt
-index 9c905cae0ddc54ac60d15a716615941be7c0da23..80d764bbd7d8d2c54c68ec0655e15490e7a84406 100644
+index 8d93f59db..6fa620d09 100644
 --- a/app/src/main/java/mihon/feature/migration/config/MigrationConfigScreen.kt
 +++ b/app/src/main/java/mihon/feature/migration/config/MigrationConfigScreen.kt
 @@ -21,7 +21,7 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowForward
@@ -2775,7 +2777,7 @@ index 9c905cae0ddc54ac60d15a716615941be7c0da23..80d764bbd7d8d2c54c68ec0655e15490
                              icon = { Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = null) },
                              onClick = {
 diff --git a/app/src/main/java/mihon/feature/migration/config/MigrationConfigScreenSheet.kt b/app/src/main/java/mihon/feature/migration/config/MigrationConfigScreenSheet.kt
-index 993be906bbd6edbefebb525bd686d34bf2d740b4..4adb6cfdb66cd45c8fdb0e2d8aeca5f0483b7e94 100644
+index 1aead8d9d..d1670ed00 100644
 --- a/app/src/main/java/mihon/feature/migration/config/MigrationConfigScreenSheet.kt
 +++ b/app/src/main/java/mihon/feature/migration/config/MigrationConfigScreenSheet.kt
 @@ -20,7 +20,6 @@ import androidx.compose.material3.ListItem
@@ -2795,7 +2797,7 @@ index 993be906bbd6edbefebb525bd686d34bf2d740b4..4adb6cfdb66cd45c8fdb0e2d8aeca5f0
  @Composable
  fun MigrationConfigScreenSheet(
 diff --git a/app/src/main/java/mihon/feature/migration/dialog/MigrateMangaDialog.kt b/app/src/main/java/mihon/feature/migration/dialog/MigrateMangaDialog.kt
-index 4a65dd0e8a511468618ab878e538f97ca34ef765..8b40571f8fb0c9bd7144eb52d60082c1b8ad60a9 100644
+index 07ef91cea..17f293c9c 100644
 --- a/app/src/main/java/mihon/feature/migration/dialog/MigrateMangaDialog.kt
 +++ b/app/src/main/java/mihon/feature/migration/dialog/MigrateMangaDialog.kt
 @@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.FlowRow
@@ -2815,7 +2817,7 @@ index 4a65dd0e8a511468618ab878e538f97ca34ef765..8b40571f8fb0c9bd7144eb52d60082c1
  import tachiyomi.presentation.core.i18n.stringResource
  import tachiyomi.presentation.core.screens.LoadingScreen
 diff --git a/app/src/main/java/mihon/feature/migration/list/MigrationListScreenContent.kt b/app/src/main/java/mihon/feature/migration/list/MigrationListScreenContent.kt
-index a5cc2b7cd784220cbb0393b386c7ee195e12ddb1..796cfd652c23cebbc8665c4ad56f81d5b0e7d2e6 100644
+index a5cc2b7cd..796cfd652 100644
 --- a/app/src/main/java/mihon/feature/migration/list/MigrationListScreenContent.kt
 +++ b/app/src/main/java/mihon/feature/migration/list/MigrationListScreenContent.kt
 @@ -26,7 +26,6 @@ import androidx.compose.material.icons.outlined.Done
@@ -2835,7 +2837,7 @@ index a5cc2b7cd784220cbb0393b386c7ee195e12ddb1..796cfd652c23cebbc8665c4ad56f81d5
  import tachiyomi.presentation.core.components.material.Scaffold
  import tachiyomi.presentation.core.components.material.padding
 diff --git a/app/src/main/java/mihon/feature/migration/list/components/MigrationExitDialog.kt b/app/src/main/java/mihon/feature/migration/list/components/MigrationExitDialog.kt
-index 743efb21c1fec42f8182e4b064b792f0c91cb231..a066cc9bc6e8d02f51cadb7419c2adebf54a62c4 100644
+index 743efb21c..a066cc9bc 100644
 --- a/app/src/main/java/mihon/feature/migration/list/components/MigrationExitDialog.kt
 +++ b/app/src/main/java/mihon/feature/migration/list/components/MigrationExitDialog.kt
 @@ -1,10 +1,10 @@
@@ -2851,7 +2853,7 @@ index 743efb21c1fec42f8182e4b064b792f0c91cb231..a066cc9bc6e8d02f51cadb7419c2adeb
  
  @Composable
 diff --git a/app/src/main/java/mihon/feature/migration/list/components/MigrationMangaDialog.kt b/app/src/main/java/mihon/feature/migration/list/components/MigrationMangaDialog.kt
-index e280fe9e397f3c1dc0ed864e4507e93e78cae1be..f54b873c472d28daa606d600f1b2de2b77026423 100644
+index e280fe9e3..f54b873c4 100644
 --- a/app/src/main/java/mihon/feature/migration/list/components/MigrationMangaDialog.kt
 +++ b/app/src/main/java/mihon/feature/migration/list/components/MigrationMangaDialog.kt
 @@ -1,10 +1,10 @@
@@ -2867,7 +2869,7 @@ index e280fe9e397f3c1dc0ed864e4507e93e78cae1be..f54b873c472d28daa606d600f1b2de2b
  import tachiyomi.presentation.core.i18n.stringResource
  
 diff --git a/app/src/main/java/mihon/feature/migration/list/components/MigrationProgressDialog.kt b/app/src/main/java/mihon/feature/migration/list/components/MigrationProgressDialog.kt
-index 6eb81ae6e66b69da96a5cbaf1883ad880d0898fb..2f6d432b368f6303b6b4c0854f88fef196be2184 100644
+index 6eb81ae6e..2f6d432b3 100644
 --- a/app/src/main/java/mihon/feature/migration/list/components/MigrationProgressDialog.kt
 +++ b/app/src/main/java/mihon/feature/migration/list/components/MigrationProgressDialog.kt
 @@ -1,7 +1,6 @@
@@ -2888,7 +2890,7 @@ index 6eb81ae6e66b69da96a5cbaf1883ad880d0898fb..2f6d432b368f6303b6b4c0854f88fef1
  @Composable
 diff --git a/app/src/main/res/values-night/eink.xml b/app/src/main/res/values-night/eink.xml
 new file mode 100644
-index 0000000000000000000000000000000000000000..84d7b57af7c5da009676c372b44e9a40dccb4b69
+index 000000000..84d7b57af
 --- /dev/null
 +++ b/app/src/main/res/values-night/eink.xml
 @@ -0,0 +1,5 @@
@@ -2899,7 +2901,7 @@ index 0000000000000000000000000000000000000000..84d7b57af7c5da009676c372b44e9a40
 +</resources>
 diff --git a/app/src/main/res/values/eink.xml b/app/src/main/res/values/eink.xml
 new file mode 100644
-index 0000000000000000000000000000000000000000..4e192a8a72261a39d17052727162de2804900bee
+index 000000000..4e192a8a7
 --- /dev/null
 +++ b/app/src/main/res/values/eink.xml
 @@ -0,0 +1,48 @@
@@ -2953,7 +2955,7 @@ index 0000000000000000000000000000000000000000..4e192a8a72261a39d17052727162de28
 +</resources>
 diff --git a/app/src/test/java/eu/kanade/presentation/theme/EInkThemeTest.kt b/app/src/test/java/eu/kanade/presentation/theme/EInkThemeTest.kt
 new file mode 100644
-index 0000000000000000000000000000000000000000..a58356ebcd4477717a084c2238dd3ce1ae9000c7
+index 000000000..c84bfaf04
 --- /dev/null
 +++ b/app/src/test/java/eu/kanade/presentation/theme/EInkThemeTest.kt
 @@ -0,0 +1,91 @@
@@ -2963,7 +2965,7 @@ index 0000000000000000000000000000000000000000..a58356ebcd4477717a084c2238dd3ce1
 +import eu.kanade.domain.ui.UiPreferences
 +import io.kotest.matchers.shouldBe
 +import io.mockk.every
-+import io.mockk.mockk
++import io.mockk.spyk
 +import org.junit.jupiter.api.Test
 +import tachiyomi.core.common.preference.InMemoryPreferenceStore
 +import tachiyomi.core.common.preference.InMemoryPreferenceStore.InMemoryPreference
@@ -2984,29 +2986,29 @@ index 0000000000000000000000000000000000000000..a58356ebcd4477717a084c2238dd3ce1
 +
 +    @Test
 +    fun `new installs keep the original UI by default`() {
-+        UiPreferences(InMemoryPreferenceStore()).eInkMode().get() shouldBe false
++        UiPreferences(InMemoryPreferenceStore()).eInkMode.get() shouldBe false
 +    }
 +
 +    @Test
 +    fun `mode survives preference owner recreation without changing saved cover settings`() {
-+        val store = mockk<PreferenceStore>()
++        val store: PreferenceStore = spyk(InMemoryPreferenceStore())
 +        val booleans = mutableMapOf<String, InMemoryPreference<Boolean>>()
 +        every { store.getBoolean(any(), any()) } answers {
 +            booleans.getOrPut(firstArg<String>()) { InMemoryPreference(firstArg<String>(), null, secondArg<Boolean>()) }
 +        }
 +        val original = UiPreferences(store)
-+        original.themeCoverBased().set(true)
-+        original.eInkMode().set(true)
++        original.themeCoverBased.set(true)
++        original.eInkMode.set(true)
 +
 +        val recreated = UiPreferences(store)
-+        recreated.eInkMode().get() shouldBe true
-+        recreated.themeCoverBased().get() shouldBe true
-+        EInkStyle.useCoverColors(recreated.eInkMode().get(), recreated.themeCoverBased().get()) shouldBe false
++        recreated.eInkMode.get() shouldBe true
++        recreated.themeCoverBased.get() shouldBe true
++        EInkStyle.useCoverColors(recreated.eInkMode.get(), recreated.themeCoverBased.get()) shouldBe false
 +
-+        recreated.eInkMode().set(false)
-+        EInkStyle.useCoverColors(recreated.eInkMode().get(), recreated.themeCoverBased().get()) shouldBe true
-+        recreated.themeCoverBased().set(false)
-+        EInkStyle.useCoverColors(false, recreated.themeCoverBased().get()) shouldBe false
++        recreated.eInkMode.set(false)
++        EInkStyle.useCoverColors(recreated.eInkMode.get(), recreated.themeCoverBased.get()) shouldBe true
++        recreated.themeCoverBased.set(false)
++        EInkStyle.useCoverColors(false, recreated.themeCoverBased.get()) shouldBe false
 +    }
 +
 +    @Test
@@ -3048,50 +3050,59 @@ index 0000000000000000000000000000000000000000..a58356ebcd4477717a084c2238dd3ce1
 +        scale.scaleFactor shouldBe 0f
 +    }
 +}
-diff --git a/buildSrc/src/main/kotlin/mihon/buildlogic/AndroidConfig.kt b/buildSrc/src/main/kotlin/mihon/buildlogic/AndroidConfig.kt
-index f97970c4c8593db01a81a90e85c4caf860935d4b..43e4b6fd73c7415ca6d3440c06fdd2f5d351a66c 100644
---- a/buildSrc/src/main/kotlin/mihon/buildlogic/AndroidConfig.kt
-+++ b/buildSrc/src/main/kotlin/mihon/buildlogic/AndroidConfig.kt
-@@ -4,7 +4,7 @@ import org.gradle.api.JavaVersion as GradleJavaVersion
- import org.jetbrains.kotlin.gradle.dsl.JvmTarget as KotlinJvmTarget
+diff --git a/gradle/build-logic/src/main/kotlin/mihon/gradle/configurations/Android.kt b/gradle/build-logic/src/main/kotlin/mihon/gradle/configurations/Android.kt
+index 2fb978311..ce798e93d 100644
+--- a/gradle/build-logic/src/main/kotlin/mihon/gradle/configurations/Android.kt
++++ b/gradle/build-logic/src/main/kotlin/mihon/gradle/configurations/Android.kt
+@@ -19,7 +19,7 @@ fun Project.configureAndroid() {
+             ndkVersion = mihonx.versions.android.ndk.get()
+         }
  
- object AndroidConfig {
--    const val COMPILE_SDK = 36
-+    const val COMPILE_SDK = 37
-     const val TARGET_SDK = 36
-     const val MIN_SDK = 26
+-        compileSdk = mihonx.versions.android.sdk.compile.get().toInt()
++        compileSdkVersion("android-${mihonx.versions.android.sdk.compile.get()}.0")
  
-diff --git a/buildSrc/src/main/kotlin/mihon/buildlogic/ProjectExtensions.kt b/buildSrc/src/main/kotlin/mihon/buildlogic/ProjectExtensions.kt
-index a4f5577d3b5dbb354947941356f25d0dbfce3443..86e9c44130d2dec100b89a29a1c3ff01ebcb63fd 100644
---- a/buildSrc/src/main/kotlin/mihon/buildlogic/ProjectExtensions.kt
-+++ b/buildSrc/src/main/kotlin/mihon/buildlogic/ProjectExtensions.kt
-@@ -24,7 +24,7 @@ val Project.libs get() = the<LibrariesForLibs>()
- 
- internal fun Project.configureAndroid(commonExtension: CommonExtension<*, *, *, *, *, *>) {
-     commonExtension.apply {
--        compileSdk = AndroidConfig.COMPILE_SDK
-+        compileSdkVersion("android-${AndroidConfig.COMPILE_SDK}.0")
- 
-         defaultConfig {
-             minSdk = AndroidConfig.MIN_SDK
+         compileOptions {
+             isCoreLibraryDesugaringEnabled = true
 diff --git a/gradle/libs.versions.toml b/gradle/libs.versions.toml
-index 13bf9d4844ee93aac0bd6f7eeb5d3813857439b6..6cb4c5f0e4926f140eb64493263f56c0d19b604d 100644
+index 90e282b8d..8cf998bd8 100644
 --- a/gradle/libs.versions.toml
 +++ b/gradle/libs.versions.toml
-@@ -48,7 +48,7 @@ coil-compose = { module = "io.coil-kt.coil3:coil-compose" }
- coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp" }
- 
- subsamplingscaleimageview = "com.github.tachiyomiorg:subsampling-scale-image-view:66e0db195d"
--image-decoder = "com.github.tachiyomiorg:image-decoder:41c059e540"
-+image-decoder = "com.github.mihonapp:image-decoder:e03b81e18a6b5f27e094ca48f548afa173baa9d0"
- 
- natural-comparator = "com.github.gpanther:java-nat-sort:natural-comparator-1.1"
- 
+@@ -42,7 +42,7 @@ firebase-crashlytics = "3.0.8"
+ flexibleAdapter = "5.1.0"
+ google-services = "4.5.0"
+ haze = "1.7.2"
+-image-decoder = "41c059e540"
++image-decoder = "e03b81e18a6b5f27e094ca48f548afa173baa9d0"
+ injekt = "91edab2317"
+ jsoup = "1.23.2"
+ junit = "6.1.3"
+@@ -138,7 +138,7 @@ firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "fir
+ firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
+ flexibleAdapter = { module = "eu.davidea:flexible-adapter", version.ref = "flexibleAdapter" }
+ haze = { module = "dev.chrisbanes.haze:haze", version.ref = "haze" }
+-image-decoder = { module = "com.github.tachiyomiorg:image-decoder", version.ref = "image-decoder" }
++image-decoder = { module = "com.github.mihonapp:image-decoder", version.ref = "image-decoder" }
+ injekt = { module = "com.github.mihonapp:injekt", version.ref = "injekt" }
+ jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
+ junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
+diff --git a/gradle/mihon.versions.toml b/gradle/mihon.versions.toml
+index ac68cd4e8..b7b4e396b 100644
+--- a/gradle/mihon.versions.toml
++++ b/gradle/mihon.versions.toml
+@@ -1,7 +1,7 @@
+ [versions]
+ # Used in [/gradle/build-config/src/main/kotlin/PluginKotlinMultiplatform.kt]
+ android-sdk-min = "26"
+-android-sdk-compile = "36"
++android-sdk-compile = "37"
+ android-sdk-target = "36"
+ android-ndk = "29.0.14206865"
+ java = "17"
 diff --git a/i18n-kmk/src/commonMain/moko-resources/base/strings.xml b/i18n-kmk/src/commonMain/moko-resources/base/strings.xml
-index 7b156865d24f31523c6847d673784a2ab3d7c007..9e1948d80efd77b0cac0f67f10e0d2dd4cb2d8d3 100644
+index 70d09cf36..55f79e9f9 100644
 --- a/i18n-kmk/src/commonMain/moko-resources/base/strings.xml
 +++ b/i18n-kmk/src/commonMain/moko-resources/base/strings.xml
-@@ -247,4 +247,7 @@
+@@ -249,4 +249,7 @@
      <string name="water_ripple_speed_slow">Slow</string>
      <string name="water_ripple_speed_standard">Standard</string>
      <string name="water_ripple_speed_fast">Fast</string>
@@ -3100,7 +3111,7 @@ index 7b156865d24f31523c6847d673784a2ab3d7c007..9e1948d80efd77b0cac0f67f10e0d2dd
 +    <string name="pref_eink_colors_disabled">Colors are managed by E-ink mode. Your previous settings are kept.</string>
  </resources>
 diff --git a/i18n-kmk/src/commonMain/moko-resources/zh-rCN/strings.xml b/i18n-kmk/src/commonMain/moko-resources/zh-rCN/strings.xml
-index 8b3ae6d6d416bf591bbe8c1c1f7210d3627c6892..01da1271d1508d3ae6f19dee3db07d1d89b8cd8c 100644
+index 8b3ae6d6d..01da1271d 100644
 --- a/i18n-kmk/src/commonMain/moko-resources/zh-rCN/strings.xml
 +++ b/i18n-kmk/src/commonMain/moko-resources/zh-rCN/strings.xml
 @@ -210,4 +210,7 @@
@@ -3112,7 +3123,7 @@ index 8b3ae6d6d416bf591bbe8c1c1f7210d3627c6892..01da1271d1508d3ae6f19dee3db07d1d
 +    <string name="pref_eink_colors_disabled">墨水屏模式管理界面配色，原有设置会保留。</string>
  </resources>
 diff --git a/presentation-core/src/main/java/tachiyomi/presentation/core/components/AdaptiveSheet.kt b/presentation-core/src/main/java/tachiyomi/presentation/core/components/AdaptiveSheet.kt
-index 3d2fcd73a820e419a90d43e62fc26f8606ba31e7..1ac636d40709ef24ec8cb937332954e95946b5d2 100644
+index 3d2fcd73a..1ac636d40 100644
 --- a/presentation-core/src/main/java/tachiyomi/presentation/core/components/AdaptiveSheet.kt
 +++ b/presentation-core/src/main/java/tachiyomi/presentation/core/components/AdaptiveSheet.kt
 @@ -2,6 +2,7 @@ package tachiyomi.presentation.core.components
@@ -3212,7 +3223,7 @@ index 3d2fcd73a820e419a90d43e62fc26f8606ba31e7..1ac636d40709ef24ec8cb937332954e9
                      .drop(1)
                      .filter { it == 1 }
 diff --git a/presentation-core/src/main/java/tachiyomi/presentation/core/components/CircularProgressIndicator.kt b/presentation-core/src/main/java/tachiyomi/presentation/core/components/CircularProgressIndicator.kt
-index b123e26e5b5cc5a03778ec2d4218fe7151ee5a5d..5e660bb42db61397f5557e6c76364ba9b2e53ab4 100644
+index b123e26e5..5e660bb42 100644
 --- a/presentation-core/src/main/java/tachiyomi/presentation/core/components/CircularProgressIndicator.kt
 +++ b/presentation-core/src/main/java/tachiyomi/presentation/core/components/CircularProgressIndicator.kt
 @@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxSize
@@ -3240,7 +3251,7 @@ index b123e26e5b5cc5a03778ec2d4218fe7151ee5a5d..5e660bb42db61397f5557e6c76364ba9
          transitionSpec = { fadeIn() togetherWith fadeOut() },
 diff --git a/presentation-core/src/main/java/tachiyomi/presentation/core/components/EInkProgressIndicator.kt b/presentation-core/src/main/java/tachiyomi/presentation/core/components/EInkProgressIndicator.kt
 new file mode 100644
-index 0000000000000000000000000000000000000000..b8bde4e4397efd2d23ebee4dbddd78cd7d2022ff
+index 000000000..b8bde4e43
 --- /dev/null
 +++ b/presentation-core/src/main/java/tachiyomi/presentation/core/components/EInkProgressIndicator.kt
 @@ -0,0 +1,60 @@
@@ -3305,7 +3316,7 @@ index 0000000000000000000000000000000000000000..b8bde4e4397efd2d23ebee4dbddd78cd
 +    )
 +}
 diff --git a/presentation-core/src/main/java/tachiyomi/presentation/core/components/SectionCard.kt b/presentation-core/src/main/java/tachiyomi/presentation/core/components/SectionCard.kt
-index f40fcdfb6f437a550f5edc349c0ea1d04b5c91df..b37c7ad91495e71b65a1b646de6f79f859cc3c9b 100644
+index f40fcdfb6..b37c7ad91 100644
 --- a/presentation-core/src/main/java/tachiyomi/presentation/core/components/SectionCard.kt
 +++ b/presentation-core/src/main/java/tachiyomi/presentation/core/components/SectionCard.kt
 @@ -5,7 +5,8 @@ import androidx.compose.foundation.layout.ColumnScope
@@ -3348,7 +3359,7 @@ index f40fcdfb6f437a550f5edc349c0ea1d04b5c91df..b37c7ad91495e71b65a1b646de6f79f8
          Column(modifier = Modifier.padding(MaterialTheme.padding.medium)) {
              content()
 diff --git a/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/AlertDialog.kt b/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/AlertDialog.kt
-index 3db94c018369676235f0422b47745e5dd34431db..4d200c30c321c758119cf214f41ee9215cbe9d19 100644
+index 3db94c018..4d200c30c 100644
 --- a/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/AlertDialog.kt
 +++ b/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/AlertDialog.kt
 @@ -1,5 +1,6 @@
@@ -3377,7 +3388,7 @@ index 3db94c018369676235f0422b47745e5dd34431db..4d200c30c321c758119cf214f41ee921
          if (icon != null || title != null) {
 diff --git a/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/EInkCard.kt b/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/EInkCard.kt
 new file mode 100644
-index 0000000000000000000000000000000000000000..ac4ca7ceed59a9af27fc060b77de41be20e7017d
+index 000000000..ac4ca7cee
 --- /dev/null
 +++ b/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/EInkCard.kt
 @@ -0,0 +1,31 @@
@@ -3414,7 +3425,7 @@ index 0000000000000000000000000000000000000000..ac4ca7ceed59a9af27fc060b77de41be
 +}
 diff --git a/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/EInkDialogs.kt b/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/EInkDialogs.kt
 new file mode 100644
-index 0000000000000000000000000000000000000000..507427d03ff63fb25356ab82315252e4621b9ddb
+index 000000000..507427d03
 --- /dev/null
 +++ b/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/EInkDialogs.kt
 @@ -0,0 +1,69 @@
@@ -3489,7 +3500,7 @@ index 0000000000000000000000000000000000000000..507427d03ff63fb25356ab82315252e4
 +}
 diff --git a/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/EInkSwitch.kt b/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/EInkSwitch.kt
 new file mode 100644
-index 0000000000000000000000000000000000000000..8ce9987ee318f5a74b595782e96eb53032fa38ff
+index 000000000..8ce9987ee
 --- /dev/null
 +++ b/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/EInkSwitch.kt
 @@ -0,0 +1,67 @@
@@ -3561,7 +3572,7 @@ index 0000000000000000000000000000000000000000..8ce9987ee318f5a74b595782e96eb530
 +    )
 +}
 diff --git a/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/NavigationBar.kt b/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/NavigationBar.kt
-index 2f7f431e7713e64a8142579629580e88f43bb24d..1de1f492f1b85b640e6d917b2cf51cd7c6dcd6bb 100644
+index 2f7f431e7..1de1f492f 100644
 --- a/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/NavigationBar.kt
 +++ b/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/NavigationBar.kt
 @@ -15,6 +15,8 @@ import androidx.compose.ui.Modifier
@@ -3584,7 +3595,7 @@ index 2f7f431e7713e64a8142579629580e88f43bb24d..1de1f492f1b85b640e6d917b2cf51cd7
      ) {
          Row(
 diff --git a/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/NavigationRail.kt b/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/NavigationRail.kt
-index e33f6e4feaf0168a6ed6232d33e0245bf2cf095a..5d4b61998c9420c5ece340fd92058dd1995ca9d0 100644
+index e33f6e4fe..5d4b61998 100644
 --- a/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/NavigationRail.kt
 +++ b/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/NavigationRail.kt
 @@ -19,6 +19,8 @@ import androidx.compose.ui.Alignment
@@ -3607,7 +3618,7 @@ index e33f6e4feaf0168a6ed6232d33e0245bf2cf095a..5d4b61998c9420c5ece340fd92058dd1
          Column(
              Modifier
 diff --git a/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/Surface.kt b/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/Surface.kt
-index 0e857ef75c4c420f69af3c9b21ea0c61bcb56aa1..24cbb01cc1ce3b7736d0a3e4b7bc6c3fda860f47 100644
+index 0e857ef75..24cbb01cc 100644
 --- a/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/Surface.kt
 +++ b/presentation-core/src/main/java/tachiyomi/presentation/core/components/material/Surface.kt
 @@ -28,6 +28,8 @@ import androidx.compose.ui.graphics.compositeOver
@@ -3646,7 +3657,7 @@ index 0e857ef75c4c420f69af3c9b21ea0c61bcb56aa1..24cbb01cc1ce3b7736d0a3e4b7bc6c3f
                      role = Role.Button,
                      onLongClick = onLongClick,
 diff --git a/presentation-core/src/main/java/tachiyomi/presentation/core/screens/LoadingScreen.kt b/presentation-core/src/main/java/tachiyomi/presentation/core/screens/LoadingScreen.kt
-index c9ef088ccb765f02df7dbf879efb6c070686fd9c..63168f9ad0cbbcdeb26c128c636ebe06ac42573a 100644
+index c9ef088cc..63168f9ad 100644
 --- a/presentation-core/src/main/java/tachiyomi/presentation/core/screens/LoadingScreen.kt
 +++ b/presentation-core/src/main/java/tachiyomi/presentation/core/screens/LoadingScreen.kt
 @@ -1,11 +1,18 @@
@@ -3682,7 +3693,7 @@ index c9ef088ccb765f02df7dbf879efb6c070686fd9c..63168f9ad0cbbcdeb26c128c636ebe06
  }
 diff --git a/presentation-core/src/main/java/tachiyomi/presentation/core/theme/EInkTheme.kt b/presentation-core/src/main/java/tachiyomi/presentation/core/theme/EInkTheme.kt
 new file mode 100644
-index 0000000000000000000000000000000000000000..80d8fad85f6a057b6d0b80e9488136a2d649652f
+index 000000000..80d8fad85
 --- /dev/null
 +++ b/presentation-core/src/main/java/tachiyomi/presentation/core/theme/EInkTheme.kt
 @@ -0,0 +1,79 @@
@@ -3767,7 +3778,7 @@ index 0000000000000000000000000000000000000000..80d8fad85f6a057b6d0b80e9488136a2
 +}
 diff --git a/presentation-core/src/main/java/tachiyomi/presentation/core/theme/EInkWindow.kt b/presentation-core/src/main/java/tachiyomi/presentation/core/theme/EInkWindow.kt
 new file mode 100644
-index 0000000000000000000000000000000000000000..d0b389ff0de8aaefaca22ba911f591943530a6f3
+index 000000000..d0b389ff0
 --- /dev/null
 +++ b/presentation-core/src/main/java/tachiyomi/presentation/core/theme/EInkWindow.kt
 @@ -0,0 +1,25 @@
@@ -3797,7 +3808,7 @@ index 0000000000000000000000000000000000000000..d0b389ff0de8aaefaca22ba911f59194
 +fun Modifier.eInkOutline(shape: Shape = RectangleShape): Modifier =
 +    if (LocalEInkMode.current) border(EInkStyle.border(MaterialTheme.colorScheme.outline), shape) else this
 diff --git a/presentation-core/src/main/java/tachiyomi/presentation/core/util/Modifier.kt b/presentation-core/src/main/java/tachiyomi/presentation/core/util/Modifier.kt
-index 45a282e4b3915ece76fad29422ddac6a5eb976ab..884ed61bbb0c7b7f97cf88589da6c3b4168a953b 100644
+index 45a282e4b..884ed61bb 100644
 --- a/presentation-core/src/main/java/tachiyomi/presentation/core/util/Modifier.kt
 +++ b/presentation-core/src/main/java/tachiyomi/presentation/core/util/Modifier.kt
 @@ -1,5 +1,6 @@

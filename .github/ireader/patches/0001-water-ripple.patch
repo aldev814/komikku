@@ -1,5 +1,5 @@
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsReaderScreen.kt b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsReaderScreen.kt
-index 5fca46ca1..d3cb8c72c 100644
+index fa0696c20..2f87a142b 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsReaderScreen.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/screen/SettingsReaderScreen.kt
 @@ -13,6 +13,7 @@ import eu.kanade.tachiyomi.ui.reader.setting.ReaderPreferences.Companion.zoomWid
@@ -14,17 +14,17 @@ index 5fca46ca1..d3cb8c72c 100644
          val rotateToFit by rotateToFitPref.collectAsState()
  
          // KMK -->
-+        val transitions by readerPreferences.pageTransitionsPager().collectAsState()
-+        val waterRipple by readerPreferences.waterRipplePageTransitions().collectAsState()
++        val transitions by readerPreferences.pageTransitionsPager.collectAsState()
++        val waterRipple by readerPreferences.waterRipplePageTransitions.collectAsState()
 +        val waterRipplePreferences = if (SmartOsPageTurnEffect.isSupported) {
 +            persistentListOf<Preference.PreferenceItem<out Any, out Any>>(
 +                Preference.PreferenceItem.SwitchPreference(
-+                    preference = readerPreferences.waterRipplePageTransitions(),
++                    preference = readerPreferences.waterRipplePageTransitions,
 +                    title = stringResource(KMR.strings.page_transition_water_ripple),
 +                    enabled = transitions,
 +                ),
 +                Preference.PreferenceItem.ListPreference(
-+                    preference = readerPreferences.waterRippleSpeed(),
++                    preference = readerPreferences.waterRippleSpeed,
 +                    entries = ReaderPreferences.WaterRippleSpeed.entries
 +                        .associateWith { stringResource(it.titleRes) }
 +                        .toImmutableMap(),
@@ -35,8 +35,8 @@ index 5fca46ca1..d3cb8c72c 100644
 +        } else {
 +            persistentListOf()
 +        }
-         val pagedDisableZoomInPref = readerPreferences.pagedDisableZoomIn()
-         val landscapeZoomPref = readerPreferences.landscapeZoom()
+         val pagedDisableZoomInPref = readerPreferences.pagedDisableZoomIn
+         val landscapeZoomPref = readerPreferences.landscapeZoom
          val pagedDisableZoomIn by pagedDisableZoomInPref.collectAsState()
 @@ -307,6 +329,7 @@ object SettingsReaderScreen : SearchableSettings {
                      title = stringResource(MR.strings.pref_page_transitions),
@@ -47,7 +47,7 @@ index 5fca46ca1..d3cb8c72c 100644
                      preference = landscapeZoomPref,
                      title = stringResource(MR.strings.pref_landscape_zoom),
 diff --git a/app/src/main/java/eu/kanade/presentation/reader/settings/ReadingModePage.kt b/app/src/main/java/eu/kanade/presentation/reader/settings/ReadingModePage.kt
-index 32503f2f7..5d8e95b9f 100644
+index 38e5b81c3..1a39d1b09 100644
 --- a/app/src/main/java/eu/kanade/presentation/reader/settings/ReadingModePage.kt
 +++ b/app/src/main/java/eu/kanade/presentation/reader/settings/ReadingModePage.kt
 @@ -13,7 +13,9 @@ import eu.kanade.tachiyomi.ui.reader.setting.ReaderOrientation
@@ -61,25 +61,25 @@ index 32503f2f7..5d8e95b9f 100644
  import tachiyomi.i18n.kmk.KMR
  import tachiyomi.i18n.sy.SYMR
 @@ -174,6 +176,30 @@ private fun PagerViewerSettings(screenModel: ReaderSettingsScreenModel) {
-         pref = screenModel.preferences.pageTransitionsPager(),
+         pref = screenModel.preferences.pageTransitionsPager,
      )
  
 +    val rippleViewer by screenModel.viewerFlow.collectAsState()
 +    if (SmartOsPageTurnEffect.isSupported && rippleViewer !is VerticalPagerViewer) {
-+        val transitions by screenModel.preferences.pageTransitionsPager().collectAsState()
++        val transitions by screenModel.preferences.pageTransitionsPager.collectAsState()
 +        if (transitions) {
 +            CheckboxItem(
 +                label = stringResource(KMR.strings.page_transition_water_ripple),
-+                pref = screenModel.preferences.waterRipplePageTransitions(),
++                pref = screenModel.preferences.waterRipplePageTransitions,
 +            )
-+            val waterRipple by screenModel.preferences.waterRipplePageTransitions().collectAsState()
++            val waterRipple by screenModel.preferences.waterRipplePageTransitions.collectAsState()
 +            if (waterRipple) {
-+                val speed by screenModel.preferences.waterRippleSpeed().collectAsState()
++                val speed by screenModel.preferences.waterRippleSpeed.collectAsState()
 +                SettingsChipRow(KMR.strings.water_ripple_speed) {
 +                    ReaderPreferences.WaterRippleSpeed.entries.forEach { option ->
 +                        FilterChip(
 +                            selected = speed == option,
-+                            onClick = { screenModel.preferences.waterRippleSpeed().set(option) },
++                            onClick = { screenModel.preferences.waterRippleSpeed.set(option) },
 +                            label = { Text(stringResource(option.titleRes)) },
 +                        )
 +                    }
@@ -90,18 +90,19 @@ index 32503f2f7..5d8e95b9f 100644
 +
      CheckboxItem(
          label = stringResource(SYMR.strings.invert_double_pages),
-         pref = screenModel.preferences.invertDoublePages(),
+         pref = screenModel.preferences.invertDoublePages,
 diff --git a/app/src/main/java/eu/kanade/tachiyomi/ui/reader/setting/ReaderPreferences.kt b/app/src/main/java/eu/kanade/tachiyomi/ui/reader/setting/ReaderPreferences.kt
-index 2d6fd4025..348cd8d2e 100644
+index 684569536..3a26c1abe 100644
 --- a/app/src/main/java/eu/kanade/tachiyomi/ui/reader/setting/ReaderPreferences.kt
 +++ b/app/src/main/java/eu/kanade/tachiyomi/ui/reader/setting/ReaderPreferences.kt
-@@ -23,6 +23,16 @@ class ReaderPreferences(
-     fun pageTransitionsWebtoon() = preferenceStore.getBoolean("pref_enable_transitions_webtoon_key", true)
+@@ -24,6 +24,18 @@ class ReaderPreferences(
+     val pageTransitionsWebtoon: Preference<Boolean> = preferenceStore.getBoolean("pref_enable_transitions_webtoon_key", true)
      // SY <--
  
-+    fun waterRipplePageTransitions() = preferenceStore.getBoolean("pref_water_ripple_page_transitions", false)
++    // KMK -->
++    val waterRipplePageTransitions: Preference<Boolean> = preferenceStore.getBoolean("pref_water_ripple_page_transitions", false)
 +
-+    fun waterRippleSpeed() = preferenceStore.getEnum("pref_water_ripple_speed", WaterRippleSpeed.STANDARD)
++    val waterRippleSpeed: Preference<WaterRippleSpeed> = preferenceStore.getEnum("pref_water_ripple_speed", WaterRippleSpeed.STANDARD)
 +
 +    enum class WaterRippleSpeed(val titleRes: StringResource, val commandFlag: Int) {
 +        SLOW(KMR.strings.water_ripple_speed_slow, 128),
@@ -109,9 +110,10 @@ index 2d6fd4025..348cd8d2e 100644
 +        FAST(KMR.strings.water_ripple_speed_fast, 0),
 +    }
 +
-     fun flashOnPageChange() = preferenceStore.getBoolean("pref_reader_flash", false)
++    // KMK <--
+     val flashOnPageChange: Preference<Boolean> = preferenceStore.getBoolean("pref_reader_flash", false)
  
-     fun flashDurationMillis() = preferenceStore.getInt("pref_reader_flash_duration", MILLI_CONVERSION)
+     val flashDurationMillis: Preference<Int> = preferenceStore.getInt("pref_reader_flash_duration", MILLI_CONVERSION)
 diff --git a/app/src/main/java/eu/kanade/tachiyomi/ui/reader/viewer/pager/PageSelectionDirection.kt b/app/src/main/java/eu/kanade/tachiyomi/ui/reader/viewer/pager/PageSelectionDirection.kt
 new file mode 100644
 index 000000000..f632aaf18
@@ -132,7 +134,7 @@ index 000000000..f632aaf18
 +    return (position > previousPosition) != rightToLeft
 +}
 diff --git a/app/src/main/java/eu/kanade/tachiyomi/ui/reader/viewer/pager/PagerConfig.kt b/app/src/main/java/eu/kanade/tachiyomi/ui/reader/viewer/pager/PagerConfig.kt
-index 0647abdeb..307306a48 100644
+index 8e69c1ca0..193932d4e 100644
 --- a/app/src/main/java/eu/kanade/tachiyomi/ui/reader/viewer/pager/PagerConfig.kt
 +++ b/app/src/main/java/eu/kanade/tachiyomi/ui/reader/viewer/pager/PagerConfig.kt
 @@ -12,6 +12,7 @@ import eu.kanade.tachiyomi.ui.reader.viewer.navigation.EdgeNavigation
@@ -160,16 +162,18 @@ index 0647abdeb..307306a48 100644
      var automaticBackground = false
          private set
  
-@@ -86,6 +97,11 @@ class PagerConfig(
+@@ -86,6 +97,13 @@ class PagerConfig(
      // SY <--
  
      init {
-+        readerPreferences.waterRipplePageTransitions()
++    // KMK -->
++        readerPreferences.waterRipplePageTransitions
 +            .register({ waterRipplePageTransitions = it })
-+        readerPreferences.waterRippleSpeed()
++        readerPreferences.waterRippleSpeed
 +            .register({ waterRippleSpeed = it })
 +
-         readerPreferences.readerTheme()
++    // KMK <--
+         readerPreferences.readerTheme
              .register(
                  {
 diff --git a/app/src/main/java/eu/kanade/tachiyomi/ui/reader/viewer/pager/PagerViewer.kt b/app/src/main/java/eu/kanade/tachiyomi/ui/reader/viewer/pager/PagerViewer.kt
@@ -447,10 +451,10 @@ index 000000000..405963b16
 +    ) = SmartOsPageTurnEffect.waterRippleCommandCode(forward, rightToLeft, rotation, speed)
 +}
 diff --git a/i18n-kmk/src/commonMain/moko-resources/base/strings.xml b/i18n-kmk/src/commonMain/moko-resources/base/strings.xml
-index deea67a59..305c42245 100644
+index ab4b7fa1c..70d09cf36 100644
 --- a/i18n-kmk/src/commonMain/moko-resources/base/strings.xml
 +++ b/i18n-kmk/src/commonMain/moko-resources/base/strings.xml
-@@ -238,4 +238,9 @@
+@@ -244,4 +244,9 @@
      <string name="pref_discord_show_download_button_summary">Displays a button to download the app</string>
      <string name="pref_discord_show_discord_button">Show Discord Button</string>
      <string name="pref_discord_show_discord_button_summary">Displays a button to join the Discord server</string>
